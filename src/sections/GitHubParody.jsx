@@ -1,0 +1,302 @@
+import { useState } from 'react';
+import { GitBranch, GitPullRequest, Star, BookOpen, Bug, Award, Terminal } from 'lucide-react';
+import { triggerAchievement } from '../components/AchievementSystem';
+import { playClick } from '../utils/sound';
+
+const REPOSITORIES = [
+  {
+    name: "friendship-engine",
+    desc: "Production-ready core framework driving late-night deep talks and synchronized laughter. 100% test coverage.",
+    lang: "React",
+    color: "bg-[#f472b6]",
+    stars: 999,
+    forks: 42
+  },
+  {
+    name: "happiness-generator",
+    desc: "Algorithmic package to optimize smiles per minute. Automatically compiles coffee invites and silly face triggers.",
+    lang: "Web Audio",
+    color: "bg-[#38bdf8]",
+    stars: 872,
+    forks: 11
+  },
+  {
+    name: "bubu-dudu-collection",
+    desc: "Highly scalable database housing millions of stickers, hugs, pats, and digital cheek squeezes.",
+    lang: "JSON DB",
+    color: "bg-[#f59e0b]",
+    stars: 1024,
+    forks: 88
+  },
+  {
+    name: "kindness-framework",
+    desc: "Global middleware that injects empathy, motivation, and active listening into every conversational endpoint.",
+    lang: "TypeScript",
+    color: "bg-[#a855f7]",
+    stars: 654,
+    forks: 7
+  },
+  {
+    name: "life-debugger",
+    desc: "Complex error-handling module used to parse career distress, relationships, and general existential dread.",
+    lang: "Brainfuck",
+    color: "bg-[#e11d48]",
+    stars: 432,
+    forks: 99
+  }
+];
+
+// Generate fake calendar grid for contribution parody (12 months x 7 days)
+// We will generate an array of 53 weeks, each having 7 days.
+const generateContributionData = () => {
+  const data = [];
+  const levels = [0, 1, 2, 3, 4];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  
+  for (let week = 0; week < 35; week++) {
+    const days = [];
+    for (let day = 0; day < 7; day++) {
+      const level = levels[Math.floor(Math.random() * levels.length)];
+      const memoryCount = level * (Math.floor(Math.random() * 4) + 1);
+      days.push({
+        level,
+        tooltip: `${memoryCount === 0 ? 'No' : memoryCount} memory commits on block ${week}-${day}`
+      });
+    }
+    data.push(days);
+  }
+  return data;
+};
+
+export function GitHubParody() {
+  const [contributions] = useState(generateContributionData());
+  const [bugClicks, setBugClicks] = useState(0);
+  const [showDebugLogs, setShowDebugLogs] = useState(false);
+
+  const handleBugClick = () => {
+    playClick();
+    const nextClicks = bugClicks + 1;
+    setBugClicks(nextClicks);
+    if (nextClicks >= 5) {
+      triggerAchievement('github-bugs');
+      setShowDebugLogs(true);
+      setBugClicks(0);
+    }
+  };
+
+  return (
+    <section className="relative min-h-screen bg-[#0d1117] text-[#c9d1d9] py-20 px-4 select-none font-sans flex flex-col items-center">
+      {/* Container */}
+      <div className="w-full max-w-5xl flex flex-col md:flex-row gap-8 mt-10">
+        
+        {/* Left Column Profile Sidebar */}
+        <div className="w-full md:w-1/4 flex flex-col items-center md:items-start text-center md:text-left">
+          
+          {/* Avatar frame */}
+          <div className="relative group w-48 h-48 rounded-full border border-gray-700 overflow-hidden bg-[#161b22] mb-6">
+            <svg viewBox="0 0 100 100" className="w-full h-full p-6 text-pink-400">
+              {/* Cute coder avatar */}
+              <circle cx="50" cy="45" r="25" fill="#f472b6" opacity="0.2" stroke="#f472b6" strokeWidth="2" />
+              <circle cx="50" cy="40" r="12" fill="#f472b6" />
+              <path d="M 25,75 Q 50,60 75,75" fill="#f472b6" />
+              <circle cx="70" cy="30" r="8" fill="#a855f7" />
+              <text x="70" y="33" fontSize="10" textAnchor="middle" fill="white" fontWeight="bold">OS</text>
+            </svg>
+          </div>
+
+          <h3 className="text-2xl font-bold text-white leading-tight font-heading">Aesha</h3>
+          <p className="text-gray-400 text-sm mt-1">aesha-best-friend</p>
+          
+          <button className="w-full mt-4 py-1.5 px-4 bg-[#21262d] hover:bg-[#30363d] border border-[#f0f6fc]/10 text-white rounded-lg text-xs font-semibold transition-colors">
+            Follow Best Friend
+          </button>
+
+          <p className="text-xs text-gray-300 mt-4 leading-relaxed">
+            🎓 <strong>Best Friend Engineer v23.0</strong><br />
+            Solving problems, deploying happiness, and compiling sarcastic replies in real time.
+          </p>
+
+          <div className="w-full h-[1px] bg-gray-800 my-6" />
+
+          {/* Core friendship stats */}
+          <div className="space-y-3 w-full text-xs text-gray-400">
+            <div className="flex justify-between">
+              <span>Years of Friendship</span>
+              <strong className="text-white">5+ Years</strong>
+            </div>
+            <div className="flex justify-between">
+              <span>Laughs Generated</span>
+              <strong className="text-pink-400">999,999+</strong>
+            </div>
+            <div className="flex justify-between">
+              <span>Problems Solved</span>
+              <strong className="text-white">10,240</strong>
+            </div>
+            <div className="flex justify-between">
+              <span>Happiness Score</span>
+              <strong className="text-yellow-400">100% Saturated</strong>
+            </div>
+            <div 
+              onClick={handleBugClick}
+              className="flex justify-between cursor-pointer group hover:text-red-400 transition-colors p-1 rounded hover:bg-white/5"
+              title="Click 5 times to inspect bug logs!"
+            >
+              <span className="flex items-center gap-1">
+                <Bug className="w-3.5 h-3.5 group-hover:animate-bounce" />
+                Bug Reports
+              </span>
+              <strong className="text-emerald-400 group-hover:text-red-400">0 Bugs</strong>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column Content Panel */}
+        <div className="flex-1">
+          {/* Navigation Bar Header */}
+          <div className="flex gap-4 border-b border-gray-800 pb-2.5 mb-6 text-sm text-gray-400 overflow-x-auto">
+            <span className="text-white border-b-2 border-orange-500 font-medium pb-2 px-1 flex items-center gap-1.5 cursor-pointer">
+              <BookOpen className="w-4 h-4" /> Overview
+            </span>
+            <span className="hover:text-white pb-2 px-1 flex items-center gap-1.5 cursor-pointer">
+              <GitBranch className="w-4 h-4" /> Repositories <span className="bg-gray-800 text-xs px-2 py-0.5 rounded-full text-gray-400">5</span>
+            </span>
+            <span className="hover:text-white pb-2 px-1 flex items-center gap-1.5 cursor-pointer">
+              <GitPullRequest className="w-4 h-4" /> Pull Requests
+            </span>
+          </div>
+
+          <p className="text-xs text-gray-400 mb-4 font-medium uppercase tracking-wider font-heading">Popular Repositories</p>
+
+          {/* Repos Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            {REPOSITORIES.map(repo => (
+              <div key={repo.name} className="bg-[#161b22] border border-gray-800 rounded-xl p-4 flex flex-col justify-between hover:border-gray-600 transition-colors shadow-sm">
+                <div>
+                  <div className="flex justify-between items-start">
+                    <span className="text-sm font-bold text-sky-400 hover:underline cursor-pointer font-heading">
+                      {repo.name}
+                    </span>
+                    <span className="text-[10px] border border-gray-800 rounded-full px-2 py-0.5 font-medium text-gray-500 bg-[#0d1117]">
+                      Public
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-400 mt-2 leading-relaxed">
+                    {repo.desc}
+                  </p>
+                </div>
+                
+                <div className="flex gap-4 items-center text-[10px] text-gray-500 mt-4">
+                  <span className="flex items-center gap-1">
+                    <span className={`w-2.5 h-2.5 rounded-full ${repo.color}`} />
+                    {repo.lang}
+                  </span>
+                  <span className="flex items-center gap-0.5">
+                    <Star className="w-3.5 h-3.5 fill-gray-500 stroke-none" />
+                    {repo.stars}
+                  </span>
+                  <span>
+                    Forks: {repo.forks}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Contribution Graph */}
+          <div className="bg-[#161b22] border border-gray-800 rounded-xl p-4 shadow-sm">
+            <p className="text-xs text-gray-300 font-medium mb-3">
+              1,337 memory commits in the last year
+            </p>
+            
+            <div className="flex items-center gap-2 overflow-x-auto pb-2">
+              <div className="grid grid-flow-col gap-[3px]">
+                {contributions.map((week, wIdx) => (
+                  <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
+                    {week.map((day, dIdx) => {
+                      // Color schemes based on intensity
+                      const colors = [
+                        'bg-[#21262d]',
+                        'bg-[#4c1d95]/40',
+                        'bg-[#6b21a8]/60',
+                        'bg-[#a855f7]/80',
+                        'bg-[#f472b6]'
+                      ];
+                      return (
+                        <div
+                          key={dIdx}
+                          className={`w-[11px] h-[11px] rounded-[2px] cursor-pointer github-cell ${colors[day.level]}`}
+                          data-tooltip={day.tooltip}
+                        />
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex justify-between items-center text-[10px] text-gray-500 mt-3 px-1">
+              <span>Learn how memory contributions are recorded</span>
+              <div className="flex items-center gap-1.5">
+                <span>Less</span>
+                <span className="w-2.5 h-2.5 bg-[#21262d] rounded-[2px]" />
+                <span className="w-2.5 h-2.5 bg-[#4c1d95]/40 rounded-[2px]" />
+                <span className="w-2.5 h-2.5 bg-[#6b21a8]/60 rounded-[2px]" />
+                <span className="w-2.5 h-2.5 bg-[#a855f7]/80 rounded-[2px]" />
+                <span className="w-2.5 h-2.5 bg-[#f472b6] rounded-[2px]" />
+                <span>More</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Debug Diagnostic logs modal */}
+      {showDebugLogs && (
+        <div className="fixed inset-0 z-[300] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="w-full max-w-lg bg-[#090d16] border border-purple-500/30 rounded-3xl p-6 shadow-2xl relative font-mono text-left animate-[scaleIn_0.3s_ease]">
+            <div className="flex justify-between items-center mb-4 border-b border-purple-500/20 pb-3">
+              <div className="flex items-center gap-2 text-purple-400">
+                <Terminal className="w-5 h-5 animate-pulse" />
+                <span className="font-bold text-sm">AESHA OS - DIAGNOSTIC SYSTEM LOGS</span>
+              </div>
+              <button 
+                onClick={() => setShowDebugLogs(false)} 
+                className="text-gray-400 hover:text-white"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="h-60 overflow-y-auto space-y-2 text-xs text-gray-300 pr-1">
+              <p className="text-gray-500">[System Log: 2026-06-13T10:20:00Z]</p>
+              <p className="text-blue-400">Initialize deep memory scanner...</p>
+              <p>Scanning files in `aesha-best-friend-engine`...</p>
+              <p>Parsing 5+ years of conversations...</p>
+              <p className="text-yellow-400">Warning: Emotional levels exceeding default buffer sizes (Infinite Loop of Love detected).</p>
+              <p>Scanning repository stats...</p>
+              <p className="text-emerald-400 font-bold">Success: 0 errors detected.</p>
+              <p className="text-emerald-400 font-bold">Success: 0 bugs detected.</p>
+              <p className="text-purple-300">Evaluating subject code: Aesha Nohara</p>
+              <div className="p-3 bg-purple-950/20 border border-purple-500/20 rounded-xl mt-4">
+                <p className="text-pink-400 font-extrabold text-center">
+                  DIAGNOSIS RESULT: 100% PERFECT
+                </p>
+                <p className="text-xs text-center text-gray-400 mt-2">
+                  Subject shows extreme kindness modules, optimized laugh compilers, and no structural flaws. Achievement "Flawless Human" Unlocked!
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setShowDebugLogs(false)}
+              className="mt-5 w-full py-2.5 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-xl text-xs font-bold hover:scale-105 active:scale-95 transition-all shadow-md text-center block"
+            >
+              Close Diagnostics
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+export default GitHubParody;
