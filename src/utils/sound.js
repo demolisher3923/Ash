@@ -1,4 +1,4 @@
-// Web Audio API Procedural Sound Synthesizer for Aesha OS v23.0
+// Web Audio API Procedural Sound Synthesizer for Aesha OS v22.0
 let audioCtx = null;
 let ambientOscs = [];
 let ambientGain = null;

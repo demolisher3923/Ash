@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { GitBranch, GitPullRequest, Star, BookOpen, Bug, Award, Terminal } from 'lucide-react';
 import { triggerAchievement } from '../components/AchievementSystem';
 import { playClick } from '../utils/sound';
@@ -21,8 +22,8 @@ const REPOSITORIES = [
     forks: 11
   },
   {
-    name: "bubu-dudu-collection",
-    desc: "Highly scalable database housing millions of stickers, hugs, pats, and digital cheek squeezes.",
+    name: "memory-archive",
+    desc: "Highly scalable database housing millions of inside jokes, pep talks, and tiny happy moments.",
     lang: "JSON DB",
     color: "bg-[#f59e0b]",
     stars: 1024,
@@ -68,6 +69,14 @@ const generateContributionData = () => {
   return data;
 };
 
+const CONTRIBUTION_COLORS = [
+  'bg-[#21262d] hover:bg-[#4c1d95]/60',
+  'bg-[#4c1d95]/40 hover:bg-[#6b21a8]/75',
+  'bg-[#6b21a8]/60 hover:bg-[#a855f7]/90',
+  'bg-[#a855f7]/80 hover:bg-[#f472b6]',
+  'bg-[#f472b6] hover:bg-[#fb7185]'
+];
+
 export function GitHubParody() {
   const [contributions] = useState(generateContributionData());
   const [bugClicks, setBugClicks] = useState(0);
@@ -93,16 +102,15 @@ export function GitHubParody() {
         <div className="w-full md:w-1/4 flex flex-col items-center md:items-start text-center md:text-left">
           
           {/* Avatar frame */}
-          <div className="relative group w-48 h-48 rounded-full border border-gray-700 overflow-hidden bg-[#161b22] mb-6">
-            <svg viewBox="0 0 100 100" className="w-full h-full p-6 text-pink-400">
-              {/* Cute coder avatar */}
-              <circle cx="50" cy="45" r="25" fill="#f472b6" opacity="0.2" stroke="#f472b6" strokeWidth="2" />
-              <circle cx="50" cy="40" r="12" fill="#f472b6" />
-              <path d="M 25,75 Q 50,60 75,75" fill="#f472b6" />
-              <circle cx="70" cy="30" r="8" fill="#a855f7" />
-              <text x="70" y="33" fontSize="10" textAnchor="middle" fill="white" fontWeight="bold">OS</text>
-            </svg>
-          </div>
+          <motion.div
+            className="relative mb-6 flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border border-pink-300/30 bg-[radial-gradient(circle_at_28%_24%,#fff7ed_0,#f9a8d4_26%,#a855f7_58%,#0f172a_100%)] shadow-2xl shadow-pink-500/15"
+            whileHover={{ scale: 1.04, rotate: 2 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+            aria-label="Gradient profile image for Aesha"
+          >
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.6),transparent_44%,rgba(255,255,255,0.18))]" />
+            <span className="relative font-heading text-6xl font-extrabold text-white drop-shadow-lg">A</span>
+          </motion.div>
 
           <h3 className="text-2xl font-bold text-white leading-tight font-heading">Aesha</h3>
           <p className="text-gray-400 text-sm mt-1">aesha-best-friend</p>
@@ -112,7 +120,7 @@ export function GitHubParody() {
           </button>
 
           <p className="text-xs text-gray-300 mt-4 leading-relaxed">
-            🎓 <strong>Best Friend Engineer v23.0</strong><br />
+            🎓 <strong>Best Friend Engineer v22.0</strong><br />
             Solving problems, deploying happiness, and compiling sarcastic replies in real time.
           </p>
 
@@ -213,18 +221,10 @@ export function GitHubParody() {
                 {contributions.map((week, wIdx) => (
                   <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
                     {week.map((day, dIdx) => {
-                      // Color schemes based on intensity
-                      const colors = [
-                        'bg-[#21262d]',
-                        'bg-[#4c1d95]/40',
-                        'bg-[#6b21a8]/60',
-                        'bg-[#a855f7]/80',
-                        'bg-[#f472b6]'
-                      ];
                       return (
                         <div
                           key={dIdx}
-                          className={`w-[11px] h-[11px] rounded-[2px] cursor-pointer github-cell ${colors[day.level]}`}
+                          className={`w-[11px] h-[11px] rounded-[2px] cursor-pointer github-cell transition-colors duration-150 ${CONTRIBUTION_COLORS[day.level]}`}
                           data-tooltip={day.tooltip}
                         />
                       );

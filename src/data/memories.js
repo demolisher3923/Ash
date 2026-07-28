@@ -5,7 +5,7 @@ export const TIMELINE_MILESTONES = [
     title: "The Spark: First Conversation",
     description: "It started with a simple, slightly awkward greeting on a rainy Tuesday morning. We had no idea that a casual conversation about coffee and music would lead to a friendship that defies physics.",
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop",
-    sticker: "bubu-wave"
+    sticker: "memory-spark"
   },
   {
     id: 2,
@@ -13,7 +13,7 @@ export const TIMELINE_MILESTONES = [
     title: "The Breaking Point: First Inside Joke",
     description: "A misspelled word in a lecture group chat. Normal people would have ignored it, but we laughed for three hours straight until our ribs hurt. That was the day the sarcasm engine booted up.",
     image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600&auto=format&fit=crop",
-    sticker: "shinchan-grin"
+    sticker: "laugh-spark"
   },
   {
     id: 3,
@@ -21,7 +21,7 @@ export const TIMELINE_MILESTONES = [
     title: "Best Friend Upgrade Complete",
     description: "Successfully upgraded status to 'Best Friend v1.0'. No more filters, endless late-night debugging of life's complex errors, sharing secrets, and realizing we are basically the same person in different bodies.",
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=600&auto=format&fit=crop",
-    sticker: "bubu-dudu-hug"
+    sticker: "friendship-hug"
   },
   {
     id: 4,
@@ -29,15 +29,15 @@ export const TIMELINE_MILESTONES = [
     title: "The Ultimate Adventure",
     description: "Remember that road trip when we got completely lost, took a wrong turn, and ended up eating ice cream under the stars at 2 AM? Proof that with you, even getting lost is a premium experience.",
     image: "https://images.unsplash.com/photo-1531747118685-ca8fa6e08806?q=80&w=600&auto=format&fit=crop",
-    sticker: "dudu-dance"
+    sticker: "adventure-star"
   },
   {
     id: 5,
     date: "June 2026",
     title: "Here's to the Future",
-    description: "Aesha OS v23.0 has successfully compiled and launched. From silly memes to major life breakthroughs, thank you for being the most stable framework in my life. Let's make this year legendary!",
+    description: "Aesha OS v22.0 has successfully compiled and launched. From silly memes to major life breakthroughs, thank you for being the most stable framework in my life. Let's make this year legendary!",
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=600&auto=format&fit=crop",
-    sticker: "shinchan-cheers"
+    sticker: "birthday-cheers"
   }
 ];
 
@@ -91,7 +91,7 @@ export const MEMORY_CAPSULES = [
     id: "sad",
     label: "Open When You're Sad",
     title: "A Hug in Digital Code 💌",
-    message: "Hey Aesha, if you're reading this, take a deep breath. Remember that you are one of the smartest, kindest, and most resilient humans on this planet. Things might feel heavy right now, but you have debugged far worse errors than this. I am only a phone call away. For now, imagine Dudu giving Bubu a giant squishy hug! You've got this.",
+    message: "Hey Aesha, if you're reading this, take a deep breath. Remember that you are one of the smartest, kindest, and most resilient humans on this planet. Things might feel heavy right now, but you have debugged far worse errors than this. I am only a phone call away. You have got this.",
     animation: "hug-rain",
     media: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop"
   },
@@ -99,7 +99,7 @@ export const MEMORY_CAPSULES = [
     id: "stressed",
     label: "Open When You're Stressed",
     title: "Initialize Calm Mode 🍵",
-    message: "Aesha OS has detected a high CPU load! Let's shut down background processes. Take 5 deep breaths. Close your eyes. Remember: grades, code compile errors, and deadlines are temporary, but our laughs are permanent. Go drink some warm tea, pet a cat, or do a Shinchan wiggle dance. Everything will fall into place.",
+    message: "Aesha OS has detected a high CPU load! Let's shut down background processes. Take 5 deep breaths. Close your eyes. Remember: grades, code compile errors, and deadlines are temporary, but our laughs are permanent. Go drink some warm tea, take a tiny reset, and let everything fall into place.",
     animation: "breathe-circle",
     media: "https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=600&auto=format&fit=crop"
   },
@@ -132,10 +132,10 @@ export const MEMORY_CAPSULES = [
 export const VAULT_QUESTIONS = [
   {
     id: 1,
-    question: "What is Aesha's favorite cartoon character of all time?",
-    options: ["Pikachu", "Shinchan", "Doraemon", "Bubu Dudu"],
-    answer: "Shinchan",
-    hint: "He loves wiggling his butt and eating chocochips."
+    question: "What is the official currency of our friendship?",
+    options: ["Real Money", "Compliments", "Sarcastic Memes", "Starbucks Coffee"],
+    answer: "Sarcastic Memes",
+    hint: "We have thousands stored in our local databases."
   },
   {
     id: 2,
@@ -146,25 +146,25 @@ export const VAULT_QUESTIONS = [
   },
   {
     id: 3,
-    question: "What is the official currency of our friendship?",
-    options: ["Real Money", "Compliments", "Sarcastic Memes", "Starbucks Coffee"],
-    answer: "Sarcastic Memes",
-    hint: "We have thousands stored in our local databases."
+    question: "Which version is launching for Aesha's 22nd birthday?",
+    options: ["Aesha OS v20.0", "Aesha OS v21.0", "Aesha OS v22.0", "Aesha OS v24.0"],
+    answer: "Aesha OS v22.0",
+    hint: "The version matches the birthday."
   }
 ];
 
 export const MOCK_GUESTBOOK = [
   {
     id: 1,
-    name: "Bubu Bear",
-    message: "Happy Birthday Aesha! ❤️ Dudu and I baked you a giant virtual cake, but we ate it on the way. Hope your day is filled with squishy hugs!",
+    name: "Memory Bot",
+    message: "Happy Birthday Aesha! Your virtual cake is compiled, deployed, and waiting with extra sprinkles.",
     date: "June 13, 2026",
     avatar: "🐻"
   },
   {
     id: 2,
-    name: "Shinchan Nohara",
-    message: "Hey Aesha-姐姐! Happy Birthday! Let's eat chocochips and do the elephant dance together! Action Mask says you are the coolest best friend ever! 🌟",
+    name: "Birthday Console",
+    message: "Aesha OS v22.0 launched successfully. Status: loved, celebrated, and fully upgraded.",
     date: "June 13, 2026",
     avatar: "👦"
   },

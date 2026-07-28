@@ -52,7 +52,7 @@ export function BirthdayLetter() {
       {/* Title */}
       <div className="text-center mb-10 z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha OS v23.0 • The Core Module
+          Aesha OS v22.0 • The Core Module
         </span>
         <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-white tracking-tight mt-1">
           A Personal Letter

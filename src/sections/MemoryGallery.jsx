@@ -31,7 +31,7 @@ export function MemoryGallery() {
       {/* Title */}
       <div className="w-full max-w-5xl text-left mb-12">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha OS v23.0 • Visual scrapbook
+          Aesha OS v22.0 • Visual scrapbook
         </span>
         <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-white tracking-tight mt-1">
           Interactive Gallery
@@ -162,7 +162,7 @@ export function MemoryGallery() {
                 <div className="flex justify-between items-center mt-6 border-t border-white/5 pt-4 text-xs text-gray-400">
                   <span className="flex items-center gap-1 text-pink-400">
                     <Heart className="w-3.5 h-3.5 fill-pink-400 stroke-none animate-pulse" />
-                    Loved v23.0
+                    Loved v22.0
                   </span>
                   <span className="font-mono text-[10px]">
                     Index {activePhotoIdx + 1}/{GALLERY_IMAGES.length}

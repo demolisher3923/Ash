@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Pause, RefreshCw, Volume2, VolumeX, MonitorPlay } from 'lucide-react';
 import { playClick } from '../utils/sound';
+import birthdayvideo from '../assets/birthday_song.mp4';
 
 const SUBTITLES = [
   { time: 0, text: "For all the late night talks that turned into core memories..." },
@@ -69,7 +70,7 @@ export function VideoMontage() {
       {/* Title */}
       <div className="text-center mb-10 z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha OS v23.0 • Cinematic Feed
+          Aesha OS v22.0 • Cinematic Feed
         </span>
         <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-white tracking-tight mt-1">
           Memory Montage
@@ -86,7 +87,7 @@ export function VideoMontage() {
         <div className="relative aspect-video w-full bg-[#0c0a0f] flex items-center justify-center group overflow-hidden">
           <video
             ref={videoRef}
-            src="https://assets.mixkit.co/videos/preview/mixkit-starry-night-sky-with-clouds-in-time-lapse-4702-large.mp4"
+            src={birthdayvideo}
             className="w-full h-full object-cover"
             loop
             muted={isMuted}

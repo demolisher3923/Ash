@@ -47,7 +47,7 @@ export function MemoryCapsules() {
       {/* Title */}
       <div className="text-center mb-12 z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha OS v23.0 • Emotional Care Package
+          Aesha OS v22.0 • Emotional Care Package
         </span>
         <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-white tracking-tight mt-1">
           Memory Capsules
@@ -68,9 +68,9 @@ export function MemoryCapsules() {
             onClick={() => openCapsule(cap.id)}
             className="group relative h-48 md:h-56 glass rounded-2xl p-4 flex flex-col justify-between items-center text-center border-white/5 hover:border-pink-500/30 hover:shadow-pink-500/5 hover:shadow-2xl transition-all cursor-grab active:cursor-grabbing"
           >
-            {/* Secret hidden Bubu sticker behind card (revealed on shake) */}
+            {/* Secret hidden sparkle behind card (revealed on shake) */}
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-active:opacity-10 pointer-events-none transition-opacity">
-              <span className="text-5xl">🐻❤️🐼</span>
+              <span className="text-5xl">✨💗✨</span>
             </div>
 
             <div className="w-12 h-12 rounded-full bg-pink-500/10 flex items-center justify-center text-xl border border-pink-500/20 group-hover:scale-110 transition-transform">

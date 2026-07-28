@@ -3,16 +3,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { playBoot, playClick } from '../utils/sound';
 
 const BOOT_LOGS = [
-  "Loading Friendship Database v23.0...",
+  "Loading Friendship Database v22.0...",
   "Mounting memories partition...",
   "Loading happiness generator engine...",
   "Caching funny moments & inside jokes...",
   "Establishing secure connection to best friend network...",
-  "Initializing Bubu & Dudu interface...",
-  "Injecting Shinchan Easter Egg modules...",
+  "Initializing birthday memory interface...",
+  "Loading surprise interaction modules...",
   "Optimizing cinematic scroll controllers...",
   "Synchronizing heart rates & memory capsules...",
-  "Aesha OS v23.0 compiled successfully."
+  "Aesha OS v22.0 compiled successfully."
 ];
 
 export function LoadingScreen({ onEnter }) {
@@ -155,7 +155,7 @@ export function LoadingScreen({ onEnter }) {
 
           {/* Core Footer */}
           <div className="absolute bottom-6 text-[10px] text-gray-600 font-mono select-none">
-            AESHA OS v23.0 © 2026. ALL MEMORIES RESERVED.
+            AESHA OS v22.0 © 2026. ALL MEMORIES RESERVED.
           </div>
         </motion.div>
       )}

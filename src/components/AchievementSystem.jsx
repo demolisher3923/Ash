@@ -22,12 +22,6 @@ export const ACHIEVEMENTS = {
     desc: 'Inspected bugs and found that Aesha is 100% perfect.',
     icon: '🛡️'
   },
-  'shinchan-wiggle': {
-    id: 'shinchan-wiggle',
-    title: 'Shinchan Wiggle Dance',
-    desc: 'Clicked Shinchan sticker to trigger his wiggle dance.',
-    icon: '👦'
-  },
   'card-backflip': {
     id: 'card-backflip',
     title: 'Timeline gymnast',
@@ -43,8 +37,8 @@ export const ACHIEVEMENTS = {
   'capsule-shake': {
     id: 'capsule-shake',
     title: 'Curiosity Confirmed',
-    desc: 'Shook a memory capsule to uncover a hidden sticker.',
-    icon: '🐻'
+    desc: 'Shook a memory capsule to uncover a hidden sparkle.',
+    icon: '✨'
   },
   'time-travel': {
     id: 'time-travel',

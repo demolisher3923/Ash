@@ -55,7 +55,7 @@ export function SecretVault() {
     e.preventDefault();
     playClick();
     
-    // Accept code from game or birthdate (e.g. 1306 or 13-06)
+    // Accept birthday passcodes.
     const normalized = bypassCode.trim().toUpperCase();
     if (normalized === 'AESHA_ROCKSTAR' || normalized === '1306' || normalized === '13-06') {
       triggerAchievement('time-travel');
@@ -116,8 +116,7 @@ export function SecretVault() {
 
             {showHint && (
               <div className="mt-4 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-2xl max-w-md text-[10px] text-yellow-300 leading-relaxed text-center font-mono">
-                <strong>HACKER HINT:</strong> Answers are case-sensitive. Check options.
-                Alternatively, harvest score 150 in the mini-game above to decrypt bypass key.
+                <strong>HACKER HINT:</strong> Answers are case-sensitive. Check options or try the birthday passcode.
               </div>
             )}
 

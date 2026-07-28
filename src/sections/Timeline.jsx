@@ -61,7 +61,7 @@ export function Timeline() {
           Friendship Chronicle
         </h2>
         <p className="text-xs md:text-sm text-gray-400 mt-4 font-mono uppercase tracking-widest">
-          Aesha OS v23.0 • Timeline Engine
+          Aesha OS v22.0 • Timeline Engine
         </p>
       </div>
 
