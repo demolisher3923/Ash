@@ -57,12 +57,7 @@ export function MemoryGallery() {
       <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-6">
         {GALLERY_IMAGES.map((img, idx) => (
           <FadeContent key={img.id} y={24} delay={idx * 0.08} duration={0.6}>
-          <m.div
-            key={img.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: idx * 0.1 }}
+          <div
             onClick={() => openLightbox(idx)}
             className="group relative rounded-3xl overflow-hidden glass border-white/5 cursor-pointer shadow-xl hover:border-pink-500/30 transition-all duration-300"
           >
@@ -95,7 +90,7 @@ export function MemoryGallery() {
                 {img.caption}
               </p>
             </div>
-          </m.div>
+          </div>
           </FadeContent>
         ))}
       </div>
