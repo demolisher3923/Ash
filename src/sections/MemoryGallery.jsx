@@ -3,6 +3,11 @@ import { motion as m, AnimatePresence } from 'framer-motion';
 import { Maximize2, X, ChevronRight, ChevronLeft, Calendar, Heart } from 'lucide-react';
 import { GALLERY_IMAGES } from '../data/memories';
 import { playClick } from '../utils/sound';
+import Aurora from '../components/reactbits/Aurora';
+import Waves from '../components/reactbits/Waves';
+import FadeContent from '../components/reactbits/FadeContent';
+import ShinyText from '../components/reactbits/ShinyText';
+import BlurText from '../components/reactbits/BlurText';
 
 export function MemoryGallery() {
   const [activePhotoIdx, setActivePhotoIdx] = useState(null);
@@ -27,23 +32,31 @@ export function MemoryGallery() {
   };
 
   return (
-    <section className="relative min-h-screen bg-gradient-to-b from-[#120d1a] to-[#0c0a0f] py-20 px-4 md:px-8 select-none flex flex-col items-center">
-      {/* Title */}
-      <div className="w-full max-w-5xl text-left mb-12">
+    <section className="relative min-h-screen bg-[radial-gradient(circle_at_top,rgba(168,85,247,0.16),transparent_32%),linear-gradient(135deg,#130f1c_0%,#0e0912_60%,#09070d_100%)] py-20 px-4 md:px-8 select-none flex flex-col items-center overflow-hidden">
+      <Aurora className="opacity-55" colorStops={['#a855f7', '#f472b6', '#38bdf8']} speed={0.8} intensity={0.36} />
+      <Waves lineColor="#a855f7" waveSpeedX={0.01} waveSpeedY={0.005} waveAmpX={24} waveAmpY={12} xGap={8} yGap={28} className="opacity-50" />
+      <div className="absolute top-[20%] left-[10%] w-[320px] h-[320px] rounded-full bg-purple-500/10 blur-3xl" />
+      <div className="absolute bottom-[8%] right-[12%] w-[280px] h-[280px] rounded-full bg-pink-500/10 blur-3xl" />
+      <div className="w-full max-w-5xl text-left mb-12 relative z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
           Aesha OS v22.0 • Visual scrapbook
         </span>
-        <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-white tracking-tight mt-1">
-          Interactive Gallery
-        </h2>
-        <p className="text-xs md:text-sm text-gray-400 mt-2 max-w-xl">
-          A compilation of beautiful snapshots, crazy adventures, and coffee dates. Click any card to expand to full screen.
+        <BlurText
+          text="Interactive Gallery"
+          className="mt-1 text-3xl font-extrabold tracking-tight text-white md:text-5xl font-heading"
+          delay={0.08}
+          duration={0.8}
+        />
+        <p className="text-xs md:text-sm text-gray-300 mt-2 max-w-xl">
+          <ShinyText text="A compilation of beautiful snapshots, crazy adventures, and coffee dates. Click any card to expand to full screen." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
         </p>
       </div>
+
 
       {/* Masonry Columns */}
       <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-6">
         {GALLERY_IMAGES.map((img, idx) => (
+          <FadeContent key={img.id} y={24} delay={idx * 0.08} duration={0.6}>
           <m.div
             key={img.id}
             initial={{ opacity: 0, y: 30 }}
@@ -83,6 +96,7 @@ export function MemoryGallery() {
               </p>
             </div>
           </m.div>
+          </FadeContent>
         ))}
       </div>
 

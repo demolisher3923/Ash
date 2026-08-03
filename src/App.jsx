@@ -14,11 +14,13 @@ import MemoryGallery from './sections/MemoryGallery';
 import MemoryCapsules from './sections/MemoryCapsules';
 import SecretVault from './sections/SecretVault';
 import BirthdayLetter from './sections/BirthdayLetter';
+import BirthdayCake from './sections/BirthdayCake';
 import VideoMontage from './sections/VideoMontage';
 import BirthdayFinale from './sections/BirthdayFinale';
 
 export function App() {
   const [hasEntered, setHasEntered] = useState(false);
+  const [hasCutCake, setHasCutCake] = useState(false);
 
   // Enable Lenis Smooth Scroll
   useLenis();
@@ -65,8 +67,26 @@ export function App() {
             <BirthdayLetter />
           </div>
 
+          <div id="cake-section">
+            <BirthdayCake
+              onCakeCut={() => {
+                setHasCutCake(true);
+
+                setTimeout(() => {
+                  const montageSection = document.getElementById('montage-section');
+                  if (!montageSection) return;
+                  if (window.lenis) {
+                    window.lenis.scrollTo(montageSection);
+                  } else {
+                    montageSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }, 200);
+              }}
+            />
+          </div>
+
           <div id="montage-section">
-            <VideoMontage />
+            <VideoMontage isUnlocked={hasCutCake} autoPlayTrigger={hasCutCake ? 1 : 0} />
           </div>
 
           {/* Surprise climax at the end */}

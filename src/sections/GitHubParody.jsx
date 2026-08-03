@@ -3,6 +3,11 @@ import { motion } from 'framer-motion';
 import { GitBranch, GitPullRequest, Star, BookOpen, Bug, Award, Terminal } from 'lucide-react';
 import { triggerAchievement } from '../components/AchievementSystem';
 import { playClick } from '../utils/sound';
+import Waves from '../components/reactbits/Waves';
+import DecryptedText from '../components/reactbits/DecryptedText';
+import ShinyText from '../components/reactbits/ShinyText';
+import FadeContent from '../components/reactbits/FadeContent';
+
 
 const REPOSITORIES = [
   {
@@ -52,7 +57,6 @@ const REPOSITORIES = [
 const generateContributionData = () => {
   const data = [];
   const levels = [0, 1, 2, 3, 4];
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   
   for (let week = 0; week < 35; week++) {
     const days = [];
@@ -61,7 +65,10 @@ const generateContributionData = () => {
       const memoryCount = level * (Math.floor(Math.random() * 4) + 1);
       days.push({
         level,
-        tooltip: `${memoryCount === 0 ? 'No' : memoryCount} memory commits on block ${week}-${day}`
+        tooltip: `${memoryCount === 0 ? 'No' : memoryCount} memory commits on block ${week}-${day}`,
+        // Stable LED blink phase/duration per cell so the board pattern is consistent
+        delay: ((week * 3 + day * 5) % 9) * 0.22 + Math.random() * 0.15,
+        dur: 2.6 + Math.random() * 1.6
       });
     }
     data.push(days);
@@ -94,12 +101,17 @@ export function GitHubParody() {
   };
 
   return (
-    <section className="relative min-h-screen bg-[#0d1117] text-[#c9d1d9] py-20 px-4 select-none font-sans flex flex-col items-center">
+    <section className="relative min-h-screen bg-[#0d1117] text-[#c9d1d9] py-20 px-4 select-none font-sans flex flex-col items-center overflow-hidden">
+      {/* Background FX: Waves & Glowing Orbs */}
+      <Waves lineColor="#a855f7" waveSpeedX={0.005} waveSpeedY={0.003} waveAmpX={18} waveAmpY={8} xGap={12} yGap={32} className="opacity-30 pointer-events-none" />
+      <div className="absolute top-[10%] left-[5%] w-72 h-72 rounded-full bg-purple-500/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-[10%] right-[5%] w-72 h-72 rounded-full bg-pink-500/10 blur-3xl pointer-events-none" />
+
       {/* Container */}
-      <div className="w-full max-w-5xl flex flex-col md:flex-row gap-8 mt-10">
+      <div className="w-full max-w-5xl flex flex-col md:flex-row gap-8 mt-10 z-10 relative">
         
         {/* Left Column Profile Sidebar */}
-        <div className="w-full md:w-1/4 flex flex-col items-center md:items-start text-center md:text-left">
+        <FadeContent y={30} duration={0.7} className="w-full md:w-1/4 flex flex-col items-center md:items-start text-center md:text-left">
           
           {/* Avatar frame */}
           <motion.div
@@ -112,8 +124,13 @@ export function GitHubParody() {
             <span className="relative font-heading text-6xl font-extrabold text-white drop-shadow-lg">A</span>
           </motion.div>
 
-          <h3 className="text-2xl font-bold text-white leading-tight font-heading">Aesha</h3>
-          <p className="text-gray-400 text-sm mt-1">aesha-best-friend</p>
+          <h3 className="text-2xl font-bold text-white leading-tight font-heading">
+            <ShinyText text="Aesha" shineColor="#f472b6" color="#ffffff" speed={3.5} />
+          </h3>
+          <p className="text-gray-400 text-sm mt-1 font-mono">
+            <DecryptedText text="aesha-best-friend" animateOn="view" speed={50} className="text-purple-400" />
+          </p>
+
           
           <button className="w-full mt-4 py-1.5 px-4 bg-[#21262d] hover:bg-[#30363d] border border-[#f0f6fc]/10 text-white rounded-lg text-xs font-semibold transition-colors">
             Follow Best Friend
@@ -156,10 +173,10 @@ export function GitHubParody() {
               <strong className="text-emerald-400 group-hover:text-red-400">0 Bugs</strong>
             </div>
           </div>
-        </div>
+        </FadeContent>
 
         {/* Right Column Content Panel */}
-        <div className="flex-1">
+        <FadeContent y={30} delay={0.15} duration={0.7} className="flex-1">
           {/* Navigation Bar Header */}
           <div className="flex gap-4 border-b border-gray-800 pb-2.5 mb-6 text-sm text-gray-400 overflow-x-auto">
             <span className="text-white border-b-2 border-orange-500 font-medium pb-2 px-1 flex items-center gap-1.5 cursor-pointer">
@@ -177,8 +194,9 @@ export function GitHubParody() {
 
           {/* Repos Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-            {REPOSITORIES.map(repo => (
-              <div key={repo.name} className="bg-[#161b22] border border-gray-800 rounded-xl p-4 flex flex-col justify-between hover:border-gray-600 transition-colors shadow-sm">
+            {REPOSITORIES.map((repo, idx) => (
+              <FadeContent key={repo.name} y={20} duration={0.5} delay={idx * 0.06}>
+              <div className="bg-[#161b22] border border-gray-800 rounded-xl p-4 flex flex-col justify-between hover:border-gray-600 transition-colors shadow-sm">
                 <div>
                   <div className="flex justify-between items-start">
                     <span className="text-sm font-bold text-sky-400 hover:underline cursor-pointer font-heading">
@@ -207,10 +225,12 @@ export function GitHubParody() {
                   </span>
                 </div>
               </div>
+              </FadeContent>
             ))}
           </div>
 
           {/* Contribution Graph */}
+          <FadeContent y={24} duration={0.6} delay={0.1}>
           <div className="bg-[#161b22] border border-gray-800 rounded-xl p-4 shadow-sm">
             <p className="text-xs text-gray-300 font-medium mb-3">
               1,337 memory commits in the last year
@@ -224,8 +244,12 @@ export function GitHubParody() {
                       return (
                         <div
                           key={dIdx}
-                          className={`w-[11px] h-[11px] rounded-[2px] cursor-pointer github-cell transition-colors duration-150 ${CONTRIBUTION_COLORS[day.level]}`}
+                          className={`w-[11px] h-[11px] rounded-[2px] cursor-pointer github-cell led-blink transition-colors duration-150 ${CONTRIBUTION_COLORS[day.level]}`}
                           data-tooltip={day.tooltip}
+                          style={{
+                            '--led-delay': `${day.delay}s`,
+                            '--led-duration': `${day.dur}s`
+                          }}
                         />
                       );
                     })}
@@ -247,7 +271,8 @@ export function GitHubParody() {
               </div>
             </div>
           </div>
-        </div>
+          </FadeContent>
+        </FadeContent>
       </div>
 
       {/* Debug Diagnostic logs modal */}

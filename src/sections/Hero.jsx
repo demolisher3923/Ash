@@ -1,13 +1,23 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, Heart, Calendar } from 'lucide-react';
 import { playClick } from '../utils/sound';
 import confetti from 'canvas-confetti';
-import { TextGenerateEffect } from '../components/ui/text-generate-effect';
-import { BackgroundBeams } from '../components/ui/background-beams';
+import Aurora from '../components/reactbits/Aurora';
+import Waves from '../components/reactbits/Waves';
+import BlurText from '../components/reactbits/BlurText';
+import ShinyText from '../components/reactbits/ShinyText';
 
 export function Hero() {
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const heroRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start']
+  });
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 140]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   useEffect(() => {
     const calculateTimeLeft = () => {
@@ -51,35 +61,47 @@ export function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden py-16 px-4 select-none">
-      {/* Aceternity BackgroundBeams */}
-      <BackgroundBeams />
-      <div className="absolute inset-0 pointer-events-none opacity-20">
-        <div className="absolute top-10 left-[10%] w-2.5 h-2.5 bg-pink-400 rounded-full animate-float" />
-        <div className="absolute top-[40%] right-[15%] w-3.5 h-3.5 bg-purple-400 rounded-full animate-float-slow [animation-delay:2s]" />
-        <div className="absolute bottom-[20%] left-[20%] w-2 h-2 bg-light-blue rounded-full animate-float [animation-delay:4s]" />
-        <div className="absolute bottom-12 right-[30%] w-3 h-3 bg-yellow-300 rounded-full animate-float-slow [animation-delay:1s]" />
+    <section ref={heroRef} className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden py-16 px-4 select-none bg-[#0c0a0f]">
+      {/* Primary Aurora Background FX */}
+      <Aurora
+        className="opacity-95"
+        colorStops={['#f472b6', '#a855f7', '#38bdf8']}
+        speed={1.1}
+        amplitude={1.1}
+        blend={0.6}
+      />
+      <Waves lineColor="#f472b6" waveSpeedX={0.008} waveSpeedY={0.004} waveAmpX={24} waveAmpY={14} xGap={10} yGap={28} className="opacity-50 pointer-events-none" />
+
+      {/* Floating Sparkles & Light Orbs */}
+      <div className="absolute inset-0 pointer-events-none opacity-40">
+        <div className="absolute top-12 left-[12%] w-3 h-3 bg-pink-400 rounded-full animate-float blur-[1px]" />
+        <div className="absolute top-[35%] right-[12%] w-4 h-4 bg-purple-400 rounded-full animate-float-slow [animation-delay:2s] blur-[1px]" />
+        <div className="absolute bottom-[22%] left-[18%] w-2.5 h-2.5 bg-sky-400 rounded-full animate-float [animation-delay:4s] blur-[1px]" />
+        <div className="absolute bottom-16 right-[28%] w-3.5 h-3.5 bg-yellow-300 rounded-full animate-float-slow [animation-delay:1s] blur-[1px]" />
       </div>
 
-      {/* Main Container */}
-      <div className="w-full max-w-4xl text-center flex flex-col items-center gap-8 relative z-10">
+      {/* Main Hero Container */}
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="w-full max-w-4xl text-center flex flex-col items-center gap-8 relative z-10"
+      >
         
-        {/* Apple style badge */}
+        {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-semibold text-purple-300 font-heading tracking-wide mb-2"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/10 border border-white/15 rounded-full text-xs font-semibold text-purple-300 font-heading tracking-wide mb-2 backdrop-blur-md shadow-lg"
         >
-          <Heart className="w-3.5 h-3.5 text-pink-400 fill-pink-400" />
+          <Heart className="w-3.5 h-3.5 text-pink-400 fill-pink-400 animate-pulse" />
           <span>AESHA OS v22.0 • BEST FRIEND EDITION</span>
         </motion.div>
 
-        {/* Immersive Launch Titles — Aceternity TextGenerateEffect */}
         <div className="space-y-4">
-          <TextGenerateEffect
-            words="Aesha OS v22.0"
-            className="text-4xl sm:text-5xl md:text-7xl font-extrabold font-heading tracking-tight leading-none bg-clip-text text-transparent bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-200 drop-shadow-lg"
+          <BlurText
+            text="Aesha OS v22.0"
+            className="justify-center text-4xl sm:text-5xl md:text-7xl font-extrabold font-heading tracking-tight leading-none text-white drop-shadow-2xl"
+            delay={0.08}
             duration={0.8}
           />
           <motion.p
@@ -88,7 +110,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-sm sm:text-base md:text-xl text-gray-300 max-w-2xl font-light font-heading leading-relaxed px-4 md:px-0"
           >
-            The most beautiful, loyal, and loved person ever created has successfully launched and compiled.
+            <ShinyText text="The most beautiful, loyal, and loved person ever created has successfully launched and compiled." className="text-inherit" shineColor="#f472b6" color="#d1d5db" speed={3.2} />
           </motion.p>
         </div>
 
@@ -97,17 +119,17 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="flex gap-4 p-4 glass border-white/10 rounded-2xl md:rounded-3xl shadow-xl w-full max-w-md my-4 justify-around text-center items-center"
+          className="flex gap-2.5 sm:gap-4 p-3.5 sm:p-4 glass-premium border-white/15 rounded-2xl md:rounded-3xl shadow-2xl w-full max-w-md my-4 justify-around text-center items-center backdrop-blur-xl"
         >
-          <div className="flex flex-col items-center">
+          <div className="hidden sm:flex flex-col items-center">
             <Calendar className="w-5 h-5 text-pink-400 mb-1" />
             <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest font-heading">Birthday Boot</span>
           </div>
-          
-          <div className="h-8 w-[1px] bg-white/10" />
+
+          <div className="h-8 w-[1px] bg-white/10 hidden sm:block" />
 
           {/* Time fields */}
-          <div className="flex gap-3">
+          <div className="flex gap-2 sm:gap-3">
             <div className="flex flex-col">
               <span className="text-xl md:text-2xl font-extrabold font-heading text-white">{countdown.days}</span>
               <span className="text-[9px] text-gray-400 font-semibold uppercase tracking-wide">Days</span>
@@ -139,14 +161,31 @@ export function Hero() {
         >
           <button
             onClick={handleStartJourney}
-            className="group px-8 py-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full font-bold font-heading text-sm shadow-xl hover:scale-105 active:scale-95 hover:shadow-pink-500/20 hover:shadow-2xl border border-white/10 transition-all flex items-center gap-2.5 cursor-pointer"
+            className="group px-8 py-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full font-bold font-heading text-sm shadow-2xl hover:scale-105 active:scale-95 hover:shadow-pink-500/30 border border-white/20 transition-all flex items-center gap-2.5 cursor-pointer"
           >
             <span>Start The Journey</span>
             <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
           </button>
-          <span className="text-[10px] text-gray-500 font-mono tracking-widest uppercase">Scroll or Click to Boot memories</span>
+          <span className="text-[10px] text-gray-400 font-mono tracking-widest uppercase">Scroll or Click to Boot memories</span>
         </motion.div>
-      </div>
+      </motion.div>
+
+      {/* Scroll down indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.2 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 pointer-events-none"
+      >
+        <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-gray-500">Scroll</span>
+        <div className="w-6 h-10 rounded-full border border-white/20 flex items-start justify-center p-1.5">
+          <motion.div
+            animate={{ y: [0, 12, 0], opacity: [1, 0.2, 1] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+            className="w-1.5 h-1.5 rounded-full bg-pink-400"
+          />
+        </div>
+      </motion.div>
     </section>
   );
 }

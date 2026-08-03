@@ -2,6 +2,11 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Heart } from 'lucide-react';
 import { setAmbientVolume, playClick, playAchievement } from '../utils/sound';
+import Aurora from '../components/reactbits/Aurora';
+import Waves from '../components/reactbits/Waves';
+import BlurText from '../components/reactbits/BlurText';
+import ShinyText from '../components/reactbits/ShinyText';
+import FadeContent from '../components/reactbits/FadeContent';
 
 const LETTER_PARAGRAPHS = [
   "Dearest Aesha,",
@@ -12,6 +17,18 @@ const LETTER_PARAGRAPHS = [
   "Thank you for the inside jokes, the memes, the quiet beach talks, and simply for being you.",
   "With all my love and gratitude,",
   "Your Best Friend ❤️"
+];
+
+const LETTER_GIFS = [
+  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2hzaTRmc2N5N3N0NmdqN2Y0ZXh5d3owM2xwODJjdG8xYWVob2R0aCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MDJ9IbxxvDUQM/giphy.gif',
+  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHlna2JhaXdhM2N3eTF2cW5jMm9ydzExZWo4Z3Fsa3NsYWRjaG5sNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l0HlBO7eyXzSZkJri/giphy.gif',
+  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGV4a2hpd2J5MnZmYnhhYnBoNnhiY2prY3RxdnY4YzB4MnJlcHZtdSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3oriO0OEd9QIDdllqo/giphy.gif'
+];
+
+const LETTER_STICKERS = [
+  { gif: 0, top: '7%', left: '2.5%', rotate: -12, revealAfter: 2 },
+  { gif: 1, top: '30%', right: '2.5%', rotate: 9, revealAfter: 4 },
+  { gif: 2, bottom: '9%', right: '3%', rotate: -8, revealAfter: 6 }
 ];
 
 export function BirthdayLetter() {
@@ -28,7 +45,7 @@ export function BirthdayLetter() {
     // Slowly reveal lines
     setTimeout(() => {
       playAchievement();
-    }, 800);
+    }, 450);
   };
 
   // Line-by-line typewriter timing
@@ -38,32 +55,37 @@ export function BirthdayLetter() {
 
     const timer = setTimeout(() => {
       setRevealedCount(prev => prev + 1);
-    }, 2000);
+    }, 1200);
 
     return () => clearTimeout(timer);
   }, [isOpen, revealedCount]);
 
   return (
-    <section className="relative min-h-screen bg-gradient-to-b from-[#120f1c] to-[#0c0a0f] py-20 px-4 flex flex-col items-center justify-center select-none overflow-hidden">
-      
-      {/* Background Soft Purple Glow */}
-      <div className="absolute top-[40%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-pink-500/5 rounded-full blur-3xl animate-glow" />
+    <section className="relative min-h-screen bg-[radial-gradient(circle_at_top,rgba(244,114,182,0.16),transparent_30%),linear-gradient(135deg,#140f1d_0%,#0c0a0f_60%,#09070d_100%)] py-20 px-4 flex flex-col items-center justify-center select-none overflow-hidden">
+      <Aurora className="opacity-65" colorStops={['#f472b6', '#a855f7', '#38bdf8']} speed={0.7} intensity={0.4} />
+      <Waves lineColor="#f472b6" waveSpeedX={0.006} waveSpeedY={0.003} waveAmpX={16} waveAmpY={8} xGap={12} yGap={34} className="opacity-50" />
+      <div className="absolute top-[35%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] bg-pink-500/8 rounded-full blur-3xl" />
+      <div className="absolute bottom-[8%] right-[8%] w-[280px] h-[280px] bg-purple-500/8 rounded-full blur-3xl" />
 
       {/* Title */}
-      <div className="text-center mb-10 z-10">
+      <FadeContent y={24} duration={0.6} className="text-center mb-10 z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
           Aesha OS v22.0 • The Core Module
         </span>
-        <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-white tracking-tight mt-1">
-          A Personal Letter
-        </h2>
-        <p className="text-xs text-gray-400 mt-2 max-w-md mx-auto">
-          Click the envelope below to open the heartfelt letter written specifically for your birthday.
+        <BlurText
+          text="A Personal Letter"
+          className="mt-1 text-3xl font-extrabold tracking-tight text-white md:text-5xl font-heading justify-center"
+          delay={0.08}
+          duration={0.8}
+        />
+        <p className="text-xs text-gray-300 mt-2 max-w-md mx-auto">
+          <ShinyText text="Click the envelope below to open the heartfelt letter written specifically for your birthday." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
         </p>
-      </div>
+      </FadeContent>
+
 
       {/* 3D Envelope Container */}
-      <div className="w-full max-w-xl flex flex-col items-center justify-center relative min-h-[400px] z-10">
+      <FadeContent y={40} duration={0.7} className="w-full max-w-xl flex flex-col items-center justify-center relative min-h-[400px] z-10">
         <AnimatePresence mode="wait">
           {!isOpen ? (
             /* Envelope Sealed */
@@ -89,16 +111,43 @@ export function BirthdayLetter() {
               key="letter"
               initial={{ scale: 0.9, opacity: 0, y: 50 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              transition={{ type: 'spring', damping: 20, stiffness: 100 }}
-              className="w-full max-w-lg notebook-paper rounded-3xl text-left border border-gray-200/50 shadow-2xl overflow-hidden"
+              transition={{ type: 'spring', damping: 18, stiffness: 130 }}
+              className="relative w-full max-w-4xl notebook-paper rounded-3xl text-left border border-gray-200/50 shadow-2xl overflow-hidden"
             >
               {/* Floating Heart Sticker top right */}
               <div className="absolute top-4 right-4 text-pink-500 animate-pulse">
                 <Heart className="w-5 h-5 fill-pink-500" />
               </div>
 
+              {/* Random sticker stamps */}
+              {LETTER_STICKERS.map((sticker, idx) => {
+                const isVisible = revealedCount >= sticker.revealAfter;
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, scale: 0.85, rotate: sticker.rotate - 4 }}
+                    animate={isVisible ? { opacity: 1, scale: 1, rotate: sticker.rotate } : { opacity: 0 }}
+                    transition={{ duration: 0.6, delay: 0.1 }}
+                    className="absolute z-20 w-20 h-20 md:w-24 md:h-24 rounded-md border-2 border-white/80 bg-white p-0.5 shadow-lg"
+                    style={{
+                      top: sticker.top,
+                      left: sticker.left,
+                      right: sticker.right,
+                      bottom: sticker.bottom
+                    }}
+                  >
+                    <img
+                      src={LETTER_GIFS[sticker.gif]}
+                      alt={`Replaceable sticker stamp ${idx + 1}`}
+                      className="w-full h-full rounded-[4px] object-cover"
+                      loading="lazy"
+                    />
+                  </motion.div>
+                );
+              })}
+
               {/* Text content layout */}
-              <div className="space-y-6 text-gray-800 text-sm md:text-base leading-relaxed">
+              <div className="relative z-30 px-16 md:px-20 py-2 space-y-6 text-gray-800 text-sm md:text-base leading-relaxed">
                 {LETTER_PARAGRAPHS.map((para, idx) => {
                   const isRevealed = idx < revealedCount;
                   const isSignature = idx >= LETTER_PARAGRAPHS.length - 2;
@@ -139,7 +188,7 @@ export function BirthdayLetter() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </FadeContent>
     </section>
   );
 }

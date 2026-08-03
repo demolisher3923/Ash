@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Sparkles, Calendar, GitBranch, Image, Heart, Lock, Mail, Film, Menu, X } from 'lucide-react';
 import { playClick } from '../utils/sound';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 
 const NAV_ITEMS = [
   { id: 'hero-section', label: 'Home', icon: Sparkles },
@@ -11,12 +11,16 @@ const NAV_ITEMS = [
   { id: 'capsules-section', label: 'Capsules', icon: Heart },
   { id: 'vault-section', label: 'Vault', icon: Lock },
   { id: 'letter-section', label: 'Letter', icon: Mail },
-  { id: 'montage-section', label: 'Montage', icon: Film }
+  { id: 'cake-section', label: 'Cake', icon: Heart },
+  { id: 'montage-section', label: 'Wish', icon: Film }
 ];
 
 export function Navbar() {
   const [activeSection, setActiveSection] = useState('hero-section');
   const [isOpen, setIsOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const progressScaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,6 +56,12 @@ export function Navbar() {
 
   return (
     <>
+      {/* Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX: progressScaleX }}
+        className="fixed top-0 left-0 right-0 h-[3px] origin-left z-[400] bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 shadow-[0_0_10px_rgba(244,114,182,0.6)]"
+      />
+
       {/* Desktop Horizontal Navbar */}
       <div className="hidden md:block fixed top-6 left-1/2 -translate-x-1/2 z-[300] max-w-max select-none animate-[slideInTop_0.5s_cubic-bezier(0.16,1,0.3,1)]">
         <div className="flex items-center gap-1.5 px-3 py-2 bg-[#0c0a0f]/60 backdrop-blur-xl border border-white/10 rounded-full shadow-2xl">

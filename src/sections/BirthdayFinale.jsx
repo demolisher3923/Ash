@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { Sparkles, Heart, RotateCcw } from 'lucide-react';
 import { setAmbientVolume, playAchievement, playClick } from '../utils/sound';
 import confetti from 'canvas-confetti';
+import Aurora from '../components/reactbits/Aurora';
 
 const FINALE_LINES = [
   "Out of all the people in this world,",
@@ -12,6 +13,53 @@ const FINALE_LINES = [
   "Thank you for being you.",
   "Happy Birthday Aesha ❤️"
 ];
+
+const BALLOONS = [
+  { left: '6%', dur: 10, delay: 0, drift: 36, sway: 9, size: 'w-11 h-13', color: '#f472b6', dark: '#be185d' },
+  { left: '18%', dur: 12, delay: 2, drift: -30, sway: -10, size: 'w-9 h-11', color: '#a855f7', dark: '#6b21a8' },
+  { left: '30%', dur: 9, delay: 4, drift: 48, sway: 12, size: 'w-12 h-14', color: '#fbbf24', dark: '#b45309' },
+  { left: '46%', dur: 13, delay: 1, drift: -42, sway: -8, size: 'w-10 h-12', color: '#38bdf8', dark: '#0369a1' },
+  { left: '60%', dur: 10.5, delay: 3, drift: 30, sway: 10, size: 'w-12 h-14', color: '#34d399', dark: '#047857' },
+  { left: '74%', dur: 11.5, delay: 0.5, drift: -34, sway: -11, size: 'w-9 h-11', color: '#fb7185', dark: '#be123c' },
+  { left: '88%', dur: 9.5, delay: 5, drift: 40, sway: 9, size: 'w-11 h-13', color: '#c084fc', dark: '#7e22ce' }
+];
+
+function BalloonField() {
+  const rise = () => -(window.innerHeight + 260);
+  return (
+    <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
+      {BALLOONS.map((b, i) => (
+        <motion.div
+          key={i}
+          className={`absolute ${b.size}`}
+          style={{ left: b.left, bottom: -170 }}
+          initial={{ y: 0, opacity: 0 }}
+          animate={{
+            y: rise(),
+            opacity: [0, 1, 1, 0],
+            x: [0, b.drift, -b.drift, 0]
+          }}
+          transition={{ duration: b.dur, delay: b.delay, repeat: Infinity, ease: 'linear' }}
+        >
+          <motion.div
+            animate={{ rotate: [0, b.sway, 0, -b.sway, 0] }}
+            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+            className="w-full h-full"
+          >
+            <div
+              className="balloon w-full h-full"
+              style={{
+                background: `radial-gradient(circle at 32% 24%, rgba(255,255,255,0.9) 0%, ${b.color} 42%, ${b.dark} 100%)`
+              }}
+            >
+              <span className="balloon-string" />
+            </div>
+          </motion.div>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
 
 export function BirthdayFinale() {
   const canvasRef = useRef(null);
@@ -48,6 +96,28 @@ export function BirthdayFinale() {
           requestAnimationFrame(frame);
         } else {
           setShowButton(true);
+          // Big celebratory burst
+          confetti({
+            particleCount: 180,
+            spread: 130,
+            startVelocity: 45,
+            origin: { y: 0.4 },
+            colors: colors
+          });
+          confetti({
+            particleCount: 80,
+            angle: 60,
+            spread: 70,
+            origin: { x: 0, y: 0.6 },
+            colors: colors
+          });
+          confetti({
+            particleCount: 80,
+            angle: 120,
+            spread: 70,
+            origin: { x: 1, y: 0.6 },
+            colors: colors
+          });
         }
       };
       frame();
@@ -209,8 +279,15 @@ export function BirthdayFinale() {
       ref={containerRef}
       className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#0c0a0f] py-20 px-4 select-none overflow-hidden"
     >
+      {/* Climax balloon field */}
+      {isInView && <BalloonField />}
+
+      {/* Background Aurora FX */}
+      <Aurora className="opacity-70" colorStops={['#f472b6', '#a855f7', '#fbbf24']} speed={0.9} intensity={0.45} />
+
       {/* Background Starry Sky Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" />
+
 
       {/* Star overlay glows */}
       <div className="absolute top-10 right-10 w-2 h-2 bg-yellow-400 rounded-full animate-pulse" />

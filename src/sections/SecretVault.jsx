@@ -5,6 +5,11 @@ import { VAULT_QUESTIONS } from '../data/memories';
 import { triggerAchievement } from '../components/AchievementSystem';
 import { playClick, playAchievement } from '../utils/sound';
 import confetti from 'canvas-confetti';
+import Aurora from '../components/reactbits/Aurora';
+import Plasma from '../components/reactbits/Plasma';
+import FadeContent from '../components/reactbits/FadeContent';
+import DecryptedText from '../components/reactbits/DecryptedText';
+import ShinyText from '../components/reactbits/ShinyText';
 
 export function SecretVault() {
   const [isUnlocked, setIsUnlocked] = useState(false);
@@ -79,10 +84,14 @@ export function SecretVault() {
   };
 
   return (
-    <section className="relative min-h-screen bg-[#07050a] py-20 px-4 flex flex-col items-center justify-center select-none overflow-hidden">
-      
-      {/* Matrix Glowing Background Grid */}
-      <div className="absolute inset-0 pointer-events-none opacity-5 bg-[linear-gradient(rgba(18,10,36,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(18,10,36,0.3)_1px,transparent_1px)] bg-[size:24px_24px]" />
+    <section className="relative min-h-screen bg-[radial-gradient(circle_at_top,rgba(168,85,247,0.16),transparent_30%),linear-gradient(135deg,#09070d_0%,#120d1a_60%,#07050a_100%)] py-20 px-4 flex flex-col items-center justify-center select-none overflow-hidden">
+      <Aurora className="opacity-45" colorStops={['#a855f7', '#f472b6', '#38bdf8']} speed={0.7} intensity={0.3} />
+      <div className="absolute inset-0 opacity-40 pointer-events-none mix-blend-screen">
+        <Plasma color="#a855f7" speed={0.6} opacity={0.3} scale={1.2} mouseInteractive renderScale={0.4} />
+      </div>
+      <div className="absolute inset-0 pointer-events-none opacity-[0.04] bg-[linear-gradient(rgba(18,10,36,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(18,10,36,0.3)_1px,transparent_1px)] bg-[size:24px_24px]" />
+      <div className="absolute top-[15%] right-[8%] w-[260px] h-[260px] rounded-full bg-fuchsia-500/10 blur-3xl" />
+      <div className="absolute bottom-[10%] left-[8%] w-[220px] h-[220px] rounded-full bg-sky-500/10 blur-3xl" />
 
       <AnimatePresence mode="wait">
         {!isUnlocked ? (
@@ -108,11 +117,12 @@ export function SecretVault() {
             </div>
 
             <h3 className="text-2xl font-extrabold font-heading text-white text-center">
-              Aesha OS Memory Vault
+              <ShinyText text="Aesha OS Memory Vault" shineColor="#f472b6" color="#ffffff" speed={3.5} />
             </h3>
             <p className="text-xs text-red-400 font-bold font-mono tracking-widest uppercase mt-2">
-              Security Protocol Level 4 Active
+              <DecryptedText text="Security Protocol Level 4 Active" animateOn="view" speed={40} className="text-red-400" />
             </p>
+
 
             {showHint && (
               <div className="mt-4 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-2xl max-w-md text-[10px] text-yellow-300 leading-relaxed text-center font-mono">
@@ -130,7 +140,7 @@ export function SecretVault() {
                   <select
                     value={answers[q.id]}
                     onChange={(e) => setAnswers(prev => ({ ...prev, [q.id]: e.target.value }))}
-                    className={`w-full glass-input rounded-xl px-4.5 py-3 text-xs md:text-sm text-white focus:outline-none cursor-pointer ${
+                    className={`w-full glass-input rounded-xl px-4.5 py-3 text-base md:text-sm text-white focus:outline-none cursor-pointer ${
                       errors[q.id] ? 'border-red-500 focus:border-red-500' : ''
                     }`}
                   >
@@ -170,7 +180,7 @@ export function SecretVault() {
                 value={bypassCode}
                 onChange={(e) => setBypassCode(e.target.value)}
                 placeholder="Enter bypass passcode..."
-                className={`flex-1 glass-input rounded-xl px-4 py-2 text-xs md:text-sm text-white text-center tracking-widest focus:outline-none ${
+                className={`flex-1 glass-input rounded-xl px-4 py-2 text-base md:text-sm text-white text-center tracking-widest focus:outline-none ${
                   bypassError ? 'border-red-500' : ''
                 }`}
               />
@@ -196,8 +206,8 @@ export function SecretVault() {
               <Unlock className="w-8 h-8 text-emerald-400" />
             </div>
 
-            <h3 className="text-3xl font-extrabold font-heading text-white text-center">
-              Vault Unlocked! Aesha OS Decrypted
+            <h3 className="text-3xl font-extrabold font-heading bg-gradient-to-r from-emerald-200 via-cyan-200 to-slate-200 bg-clip-text text-transparent text-center">
+              <DecryptedText text="Vault Unlocked! Aesha OS Decrypted" animateOn="view" sequential speed={40} className="text-white" encryptedClassName="text-gray-500" />
             </h3>
             <p className="text-xs text-emerald-400 font-bold font-mono tracking-widest uppercase mt-2">
               System access granted. Welcome to your safe box.
@@ -207,7 +217,8 @@ export function SecretVault() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-10">
               
               {/* Box 1: Secret Message */}
-              <div className="glass rounded-2xl p-5 border-emerald-500/15 flex flex-col justify-between hover:border-emerald-500/35 transition-colors">
+              <FadeContent y={20} duration={0.5}>
+              <div className="glass rounded-2xl p-5 border-emerald-500/15 flex flex-col justify-between hover:border-emerald-500/35 transition-colors h-full">
                 <div>
                   <span className="text-[9px] font-bold font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 uppercase inline-block">
                     Secret Message
@@ -222,9 +233,11 @@ export function SecretVault() {
                   <span>SECURE MESSAGE</span>
                 </div>
               </div>
+              </FadeContent>
 
               {/* Box 2: Special Photo Log */}
-              <div className="glass rounded-2xl overflow-hidden border-emerald-500/15 flex flex-col justify-between hover:border-emerald-500/35 transition-colors">
+              <FadeContent y={20} duration={0.5} delay={0.08}>
+              <div className="glass rounded-2xl overflow-hidden border-emerald-500/15 flex flex-col justify-between hover:border-emerald-500/35 transition-colors h-full">
                 <div className="h-32 w-full overflow-hidden relative">
                   <img
                     src="https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=600&auto=format&fit=crop"
@@ -239,9 +252,11 @@ export function SecretVault() {
                   </p>
                 </div>
               </div>
+              </FadeContent>
 
               {/* Box 3: Confessional Video Player Box */}
-              <div className="glass rounded-2xl p-5 border-emerald-500/15 flex flex-col justify-between hover:border-emerald-500/35 transition-colors">
+              <FadeContent y={20} duration={0.5} delay={0.16}>
+              <div className="glass rounded-2xl p-5 border-emerald-500/15 flex flex-col justify-between hover:border-emerald-500/35 transition-colors h-full">
                 <div>
                   <span className="text-[9px] font-bold font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 uppercase inline-block">
                     Media Log
@@ -251,11 +266,12 @@ export function SecretVault() {
                     Special Video Note
                   </h4>
                   <p className="text-xs text-gray-300 leading-relaxed mt-3">
-                    Click the video player card in the next section below to unlock a special visual montage of our memories!
+                    Cut the birthday cake in the next section to unlock and auto-play a special birthday wish video.
                   </p>
                 </div>
                 <span className="text-[10px] text-gray-500 font-mono mt-4">LOGS UPDATED: 2026</span>
               </div>
+              </FadeContent>
             </div>
           </motion.div>
         )}

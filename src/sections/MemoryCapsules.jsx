@@ -4,6 +4,14 @@ import { FileHeart, HelpCircle, Sparkles, Smile, Music, Play, Pause, Compass } f
 import { MEMORY_CAPSULES } from '../data/memories';
 import { triggerAchievement } from '../components/AchievementSystem';
 import { playClick } from '../utils/sound';
+import Aurora from '../components/reactbits/Aurora';
+import Waves from '../components/reactbits/Waves';
+import FadeContent from '../components/reactbits/FadeContent';
+import ShinyText from '../components/reactbits/ShinyText';
+import BlurText from '../components/reactbits/BlurText';
+
+const supportsDrag =
+  typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 
 export function MemoryCapsules() {
   const [activeCapsuleId, setActiveCapsuleId] = useState(null);
@@ -39,31 +47,37 @@ export function MemoryCapsules() {
   const currentCapsule = MEMORY_CAPSULES.find(c => c.id === activeCapsuleId);
 
   return (
-    <section className="relative min-h-screen bg-gradient-to-b from-[#0c0a0f] to-[#120f1c] py-20 px-4 flex flex-col items-center justify-center select-none overflow-hidden">
-      {/* Glow Lights */}
-      <div className="absolute top-[30%] left-[10%] w-96 h-96 bg-purple-900/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-[20%] right-[10%] w-96 h-96 bg-pink-900/10 rounded-full blur-3xl" />
+    <section className="relative min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(244,114,182,0.14),transparent_30%),linear-gradient(135deg,#0f0a16_0%,#120d1a_55%,#09070d_100%)] py-20 px-4 flex flex-col items-center justify-center select-none overflow-hidden">
+      <Aurora className="opacity-60" colorStops={['#f472b6', '#a855f7', '#38bdf8']} speed={0.9} intensity={0.35} />
+      <Waves lineColor="#f472b6" waveSpeedX={0.008} waveSpeedY={0.004} waveAmpX={20} waveAmpY={10} xGap={10} yGap={30} className="opacity-50" />
+      <div className="absolute top-[28%] left-[8%] w-80 h-80 rounded-full bg-purple-500/10 blur-3xl" />
+      <div className="absolute bottom-[15%] right-[8%] w-80 h-80 rounded-full bg-pink-500/10 blur-3xl" />
 
       {/* Title */}
       <div className="text-center mb-12 z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
           Aesha OS v22.0 • Emotional Care Package
         </span>
-        <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-white tracking-tight mt-1">
-          Memory Capsules
-        </h2>
-        <p className="text-xs text-gray-400 mt-2 max-w-md mx-auto">
-          Interactive envelopes for every mood. Drag or shake the cards to check underneath, or click to open the messages.
+        <BlurText
+          text="Memory Capsules"
+          className="mt-1 text-3xl font-extrabold tracking-tight text-white md:text-5xl font-heading justify-center"
+          delay={0.08}
+          duration={0.8}
+        />
+        <p className="text-xs text-gray-300 mt-2 max-w-md mx-auto">
+          <ShinyText text="Interactive envelopes for every mood. Drag or shake the cards to check underneath, or click to open the messages." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
         </p>
       </div>
+
 
       {/* Capsules Flex Layout */}
       <div className="w-full max-w-4xl grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6 z-10 px-4">
         {MEMORY_CAPSULES.map((cap, idx) => (
+          <FadeContent key={cap.id} y={20} delay={idx * 0.08} duration={0.5}>
           <motion.div
             key={cap.id}
-            drag
-            dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+            drag={supportsDrag}
+            dragConstraints={supportsDrag ? { left: 0, right: 0, top: 0, bottom: 0 } : undefined}
             onDrag={(e, info) => handleDrag(cap.id, e, info)}
             onClick={() => openCapsule(cap.id)}
             className="group relative h-48 md:h-56 glass rounded-2xl p-4 flex flex-col justify-between items-center text-center border-white/5 hover:border-pink-500/30 hover:shadow-pink-500/5 hover:shadow-2xl transition-all cursor-grab active:cursor-grabbing"
@@ -89,6 +103,7 @@ export function MemoryCapsules() {
               Safe Open
             </span>
           </motion.div>
+          </FadeContent>
         ))}
       </div>
 
