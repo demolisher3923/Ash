@@ -1,10 +1,33 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Counter from '../components/reactbits/Counter';
 
 export function LoadingScreen({ onEnter }) {
   const [value, setValue] = useState(0);
   const [isZooming, setIsZooming] = useState(false);
+  const [scaleTarget, setScaleTarget] = useState(20);
+  const counterRef = useRef(null);
+
+  // If old memory data exists in localStorage, clear it and clear cookies.
+  useEffect(() => {
+    try {
+      const keysToCheck = ['aesha_os_achievements', 'aesha_os_milestones'];
+      const hasOld = keysToCheck.some(k => !!localStorage.getItem(k));
+      if (hasOld) {
+        keysToCheck.forEach(k => localStorage.removeItem(k));
+
+        // clear all cookies (best-effort)
+        const cookies = document.cookie.split(';').map(c => c.trim()).filter(Boolean);
+        cookies.forEach(c => {
+          const eqPos = c.indexOf('=');
+          const name = eqPos > -1 ? c.substr(0, eqPos) : c;
+          document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+        });
+      }
+    } catch (e) {
+      // ignore in environments without storage or cookie access
+    }
+  }, []);
 
   useEffect(() => {
     let raf = null;
@@ -50,6 +73,21 @@ export function LoadingScreen({ onEnter }) {
         setValue(22);
         // start zoom and overlay; mount main app immediately to preload/render under overlay
         setTimeout(() => {
+          // compute a scale target that will fully cover the viewport on mobile/desktop
+          try {
+            const el = counterRef.current;
+            if (el) {
+              const rect = el.getBoundingClientRect();
+              const scaleX = window.innerWidth / rect.width;
+              const scaleY = window.innerHeight / rect.height;
+              const computed = Math.max(scaleX, scaleY) * 1.15;
+              setScaleTarget(Math.max(12, Math.min(40, computed)));
+            }
+          } catch (e) {
+            // fallback to default
+            setScaleTarget(20);
+          }
+
           setIsZooming(true);
           // reduce delay: call onEnter immediately so Hero mounts while overlay animates
           onEnter();
@@ -70,9 +108,10 @@ export function LoadingScreen({ onEnter }) {
       style={{ pointerEvents: isZooming ? 'none' : 'auto' }}
     >
       <motion.div
-        animate={isZooming ? { scale: 20, opacity: 0 } : { scale: 1, opacity: 1 }}
+        ref={counterRef}
+        animate={isZooming ? { scale: scaleTarget, opacity: 0 } : { scale: 1, opacity: 1 }}
         transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], opacity: { duration: 0.08 } }}
-        style={{ willChange: 'transform, opacity' }}
+        style={{ willChange: 'transform, opacity', transformOrigin: 'center center' }}
       >
         <Counter
           value={value}
