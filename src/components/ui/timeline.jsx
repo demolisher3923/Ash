@@ -3,7 +3,7 @@ import { useScroll, useTransform, motion } from "framer-motion";
 import ShinyText from "../reactbits/ShinyText";
 import BlurText from "../reactbits/BlurText";
 
-export const Timeline = ({ data, title = "Friendship Chronicle", subtitle = "A timeline of key milestones, inside jokes, and unforgettable moments." }) => {
+export const Timeline = ({ data, title = "Where It All Began", subtitle = "Every friendship has a beginning. Ours became a story worth remembering." }) => {
   const ref = useRef(null);
   const containerRef = useRef(null);
   const [height, setHeight] = useState(0);

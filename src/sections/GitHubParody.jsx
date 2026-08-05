@@ -10,46 +10,14 @@ import FadeContent from '../components/reactbits/FadeContent';
 
 
 const REPOSITORIES = [
-  {
-    name: "friendship-engine",
-    desc: "Production-ready core framework driving late-night deep talks and synchronized laughter. 100% test coverage.",
-    lang: "React",
-    color: "bg-[#f472b6]",
-    stars: 999,
-    forks: 42
-  },
-  {
-    name: "happiness-generator",
-    desc: "Algorithmic package to optimize smiles per minute. Automatically compiles coffee invites and silly face triggers.",
-    lang: "Web Audio",
-    color: "bg-[#38bdf8]",
-    stars: 872,
-    forks: 11
-  },
-  {
-    name: "memory-archive",
-    desc: "Highly scalable database housing millions of inside jokes, pep talks, and tiny happy moments.",
-    lang: "JSON DB",
-    color: "bg-[#f59e0b]",
-    stars: 1024,
-    forks: 88
-  },
-  {
-    name: "kindness-framework",
-    desc: "Global middleware that injects empathy, motivation, and active listening into every conversational endpoint.",
-    lang: "TypeScript",
-    color: "bg-[#a855f7]",
-    stars: 654,
-    forks: 7
-  },
-  {
-    name: "life-debugger",
-    desc: "Complex error-handling module used to parse career distress, relationships, and general existential dread.",
-    lang: "Brainfuck",
-    color: "bg-[#e11d48]",
-    stars: 432,
-    forks: 99
-  }
+  { name: 'friendship-core', desc: 'The heart of our shared stories — a small, honest collection of the moments that matter.', lang: 'React', color: 'bg-[#f472b6]', stars: 512, forks: 32 },
+  { name: 'kindness-engine', desc: 'Simple tools to add thoughtfulness, little surprises, and encouragement into daily life.', lang: 'TypeScript', color: 'bg-[#a855f7]', stars: 420, forks: 12 },
+  { name: 'late-night-sync', desc: 'Notes, memes, and messages shared during the all-nighters that somehow turned into plans.', lang: 'Markdown', color: 'bg-[#38bdf8]', stars: 380, forks: 6 },
+  { name: 'memory-archive', desc: 'A gentle archive of photos, inside jokes, and moments we return to on slow afternoons.', lang: 'JSON DB', color: 'bg-[#f59e0b]', stars: 640, forks: 28 },
+  { name: 'weekend-adventures', desc: 'Snapshots and chaotic itineraries from the best unplanned days.', lang: 'JavaScript', color: 'bg-[#f472b6]', stars: 220, forks: 18 },
+  { name: 'coffee-breaks', desc: 'A tiny scheduler for impromptu coffee runs and the best cafe recommendations.', lang: 'Node', color: 'bg-[#6ee7b7]', stars: 128, forks: 9 },
+  { name: 'inside-jokes', desc: 'Short snippets and references that always get us laughing, no matter how many times we hear them.', lang: 'Text', color: 'bg-[#f97316]', stars: 999, forks: 66 },
+  { name: 'trusted-companion', desc: 'A simple, steady module — the best friend you can rely on through thick and thin.', lang: 'Rust', color: 'bg-[#60a5fa]', stars: 340, forks: 14 }
 ];
 
 // Generate fake calendar grid for contribution parody (12 months x 7 days)
@@ -147,7 +115,7 @@ export function GitHubParody() {
           <div className="space-y-3 w-full text-xs text-gray-400">
             <div className="flex justify-between">
               <span>Years of Friendship</span>
-              <strong className="text-white">5+ Years</strong>
+              <strong className="text-white">2+ Years</strong>
             </div>
             <div className="flex justify-between">
               <span>Laughs Generated</span>

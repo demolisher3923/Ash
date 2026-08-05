@@ -9,26 +9,24 @@ import ShinyText from '../components/reactbits/ShinyText';
 import FadeContent from '../components/reactbits/FadeContent';
 
 const LETTER_PARAGRAPHS = [
-  "Dearest Aesha,",
-  "Happy 23rd Birthday! 🎂✨",
-  "If friendship was a software application, ours would have compiled successfully on day one without a single compiler error. You are, without a doubt, the most reliable, empathetic, and laughter-inducing framework in my life.",
-  "Looking back at our timeline, from coffee shop talks to late-night overthinking sessions, I realize how incredibly lucky I am to have a best friend who shares the exact same sarcastic humor and chaotic energy. You make life feel lighter, warmer, and so much funnier.",
-  "No matter how busy life gets, or what bugs we have to debug in our personal lives, know that I am always in your corner, cheering you on. You are capable of accomplishing anything you set your mind to, and I can't wait to see you conquer this next year.",
-  "Thank you for the inside jokes, the memes, the quiet beach talks, and simply for being you.",
-  "With all my love and gratitude,",
-  "Your Best Friend ❤️"
+  "Dear Aesha,",
+  "Happy 22nd Birthday! 🎉",
+  "There are some people who quietly become an important part of your life without you ever realizing when it happened. I’m really glad you’re one of those people for me.",
+  "Thank you for being the kind, genuine, and thoughtful person you are. Thank you for every smile, every conversation, every bit of encouragement, and for making life’s ordinary moments feel a little brighter.",
+  "As you step into this new year of your life, I hope it brings you everything you’ve been working towards. May you always have reasons to smile, the courage to chase your dreams, and people around you who appreciate you for exactly who you are.",
+  "This little website is my way of celebrating you and reminding you how much you’re appreciated. I hope it makes you smile, even if just for a few minutes.",
+  "Happy 22nd Birthday, Aesha. Wishing you a year filled with happiness, success, good health, and beautiful new memories.",
+  "Take care, keep shining, and never stop being the wonderful person you are.",
+  "With lots of appreciation,",
+  "Ajay 💗"
 ];
 
-const LETTER_GIFS = [
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2hzaTRmc2N5N3N0NmdqN2Y0ZXh5d3owM2xwODJjdG8xYWVob2R0aCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MDJ9IbxxvDUQM/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHlna2JhaXdhM2N3eTF2cW5jMm9ydzExZWo4Z3Fsa3NsYWRjaG5sNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l0HlBO7eyXzSZkJri/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGV4a2hpd2J5MnZmYnhhYnBoNnhiY2prY3RxdnY4YzB4MnJlcHZtdSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3oriO0OEd9QIDdllqo/giphy.gif'
-];
+const LETTER_GIFS = ['21416138', '14038756', '25064044'];
 
 const LETTER_STICKERS = [
-  { gif: 0, top: '7%', left: '2.5%', rotate: -12, revealAfter: 2 },
-  { gif: 1, top: '30%', right: '2.5%', rotate: 9, revealAfter: 4 },
-  { gif: 2, bottom: '9%', right: '3%', rotate: -8, revealAfter: 6 }
+  { gif: 0, top: '7%', left: '2.5%', rotate: -12, revealAfter: 2, aspect: 1.08475 },
+  { gif: 1, top: '30%', right: '2.5%', rotate: 9, revealAfter: 4, aspect: 1 },
+  { gif: 2, bottom: '9%', right: '3%', rotate: -8, revealAfter: 6, aspect: 1.07023 }
 ];
 
 export function BirthdayLetter() {
@@ -59,6 +57,18 @@ export function BirthdayLetter() {
 
     return () => clearTimeout(timer);
   }, [isOpen, revealedCount]);
+
+  // Load Tenor embed script once so tenor embed divs render as GIFs
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const EXISTING = document.querySelector('script[src="https://tenor.com/embed.js"]');
+    if (EXISTING) return;
+    const s = document.createElement('script');
+    s.src = 'https://tenor.com/embed.js';
+    s.async = true;
+    document.body.appendChild(s);
+    // don't remove script on unmount to avoid breaking other embeds
+  }, []);
 
   return (
     <section className="relative min-h-screen bg-[radial-gradient(circle_at_top,rgba(244,114,182,0.16),transparent_30%),linear-gradient(135deg,#140f1d_0%,#0c0a0f_60%,#09070d_100%)] py-20 px-4 flex flex-col items-center justify-center select-none overflow-hidden">
@@ -128,7 +138,7 @@ export function BirthdayLetter() {
                     initial={{ opacity: 0, scale: 0.85, rotate: sticker.rotate - 4 }}
                     animate={isVisible ? { opacity: 1, scale: 1, rotate: sticker.rotate } : { opacity: 0 }}
                     transition={{ duration: 0.6, delay: 0.1 }}
-                    className="absolute z-20 w-20 h-20 md:w-24 md:h-24 rounded-md border-2 border-white/80 bg-white p-0.5 shadow-lg"
+                    className="absolute z-20 w-20 h-20 md:w-24 md:h-24 rounded-md border-2 border-white/80 bg-white p-0.5 shadow-lg overflow-hidden"
                     style={{
                       top: sticker.top,
                       left: sticker.left,
@@ -136,11 +146,12 @@ export function BirthdayLetter() {
                       bottom: sticker.bottom
                     }}
                   >
-                    <img
-                      src={LETTER_GIFS[sticker.gif]}
-                      alt={`Replaceable sticker stamp ${idx + 1}`}
-                      className="w-full h-full rounded-[4px] object-cover"
-                      loading="lazy"
+                    <div
+                      className="tenor-gif-embed w-full h-full"
+                      data-postid={LETTER_GIFS[sticker.gif]}
+                      data-share-method="host"
+                      data-aspect-ratio={sticker.aspect}
+                      data-width="100%"
                     />
                   </motion.div>
                 );

@@ -7,12 +7,11 @@ import Aurora from '../components/reactbits/Aurora';
 import ShinyText from '../components/reactbits/ShinyText';
 
 const FINALE_LINES = [
-  "Out of all the people in this world,",
-  "I'm grateful our paths crossed.",
-  "Thank you for every memory.",
-  "Thank you for every laugh.",
-  "Thank you for being you.",
-  "Happy Birthday Aesha ❤️"
+  "One last thing before the lights fade:",
+  "I am endlessly grateful our paths crossed.",
+  "For every memory, for every laugh — thank you.",
+  "Thank you for being simply, wonderfully you.",
+  "Happy Birthday, Aesha."
 ];
 
 const HEART_PATH = 'M167 72c19,-38 37,-56 75,-56 42,0 76,33 76,75 0,76 -76,151 -151,227 -76,-76 -151,-151 -151,-227 0,-42 33,-75 75,-75 38,0 57,18 76,56z';

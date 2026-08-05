@@ -39,16 +39,16 @@ export function MemoryGallery() {
       <div className="absolute bottom-[8%] right-[12%] w-[280px] h-[280px] rounded-full bg-pink-500/10 blur-3xl" />
       <div className="w-full max-w-5xl text-left mb-12 relative z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha v22.0 • Visual scrapbook
+          Aesha v22.0 • Visual Gallery
         </span>
         <BlurText
-          text="Interactive Gallery"
+          text="A Handpicked picture book of our memories"
           className="mt-1 text-3xl font-extrabold tracking-tight text-white md:text-5xl font-heading"
           delay={0.08}
           duration={0.8}
         />
         <p className="text-xs md:text-sm text-gray-300 mt-2 max-w-xl">
-          <ShinyText text="A compilation of beautiful snapshots, crazy adventures, and coffee dates. Click any card to expand to full screen." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
+          <ShinyText text="Snapshots from little adventures, and quiet afternoons — moments I keep coming back to." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
         </p>
       </div>
 

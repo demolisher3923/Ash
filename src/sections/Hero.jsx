@@ -141,7 +141,7 @@ export function Hero() {
 
         <div className="space-y-4">
           <BlurText
-            text="Aesha v22.0"
+            text="Hello, Aesha."
             className="justify-center text-4xl sm:text-5xl md:text-7xl font-extrabold font-heading tracking-tight leading-none text-white drop-shadow-2xl"
             delay={0.08}
             duration={0.8}
@@ -152,7 +152,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-sm sm:text-base md:text-xl text-gray-300 max-w-2xl font-light font-heading leading-relaxed px-4 md:px-0"
           >
-            <ShinyText text="The most beautiful, loyal, and loved person ever created has successfully launched and compiled." className="text-inherit" shineColor="#f472b6" color="#d1d5db" speed={3.2} />
+            <ShinyText text="This isn’t just a birthday wish. It’s a collection of moments, memories, and little things that made our friendship unforgettable." className="text-inherit" shineColor="#f472b6" color="#d1d5db" speed={3.2} />
           </motion.p>
         </div>
 
@@ -205,7 +205,7 @@ export function Hero() {
             onClick={handleStartJourney}
             className="group px-8 py-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full font-bold font-heading text-sm shadow-2xl hover:scale-105 active:scale-95 hover:shadow-pink-500/30 border border-white/20 transition-all flex items-center gap-2.5 cursor-pointer"
           >
-            <span>Start The Journey</span>
+            <span>Begin the Journey</span>
             <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
           </button>
           <span className="text-[10px] text-gray-400 font-mono tracking-widest uppercase">Scroll or Click to Boot memories</span>

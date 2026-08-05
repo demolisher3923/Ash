@@ -69,16 +69,16 @@ export function VideoMontage({ isUnlocked = false, autoPlayTrigger = 0 }) {
       {/* Title */}
       <FadeContent y={24} duration={0.6} className="text-center mb-10 z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha v22.0 • Cinematic Feed
+          Aesha v22.0 • Special Wish
         </span>
         <BlurText
-          text="Special Birthday Wish"
+          text="A Special Wish"
           className="mt-1 text-3xl md:text-5xl font-extrabold font-heading text-white tracking-tight justify-center"
           delay={0.08}
           duration={0.8}
         />
         <p className="text-xs text-gray-300 mt-2 max-w-md mx-auto">
-          <ShinyText text="Your special birthday wish video unlocks after the cake-cut moment." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
+          <ShinyText text=" A special birthday wish from your special one " shineColor="#f472b6" color="#d1d5db" speed={3.5} />
         </p>
       </FadeContent>
 

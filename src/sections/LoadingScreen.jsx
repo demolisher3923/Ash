@@ -32,7 +32,7 @@ export function LoadingScreen({ onEnter }) {
   useEffect(() => {
     let raf = null;
     const start = performance.now();
-    const totalDuration = 5200; // ms
+    const totalDuration = 3200; // ms (reduced)
 
     // phases used to create high -> low -> high -> settle patterns
     const phases = [
@@ -60,8 +60,8 @@ export function LoadingScreen({ onEnter }) {
       const eased = easeOutCubic(Math.max(0, Math.min(1, localT)));
       // base value follows smooth interpolation
       const base = lerp(phase.from, phase.to, eased);
-      // add a small gentle wobble for natural motion (not random jitter)
-      const wobble = Math.sin(progress * Math.PI * 8) * (1 - progress) * 2.4;
+      // add a small gentle wobble for natural motion (reduced amplitude)
+      const wobble = Math.sin(progress * Math.PI * 8) * (1 - progress) * 1.2;
       const current = Math.max(0, Math.round(base + wobble));
 
       setValue(current);
@@ -91,7 +91,7 @@ export function LoadingScreen({ onEnter }) {
           setIsZooming(true);
           // reduce delay: call onEnter immediately so Hero mounts while overlay animates
           onEnter();
-        }, 200);
+        }, 120);
       }
     }
 
@@ -110,7 +110,7 @@ export function LoadingScreen({ onEnter }) {
       <motion.div
         ref={counterRef}
         animate={isZooming ? { scale: scaleTarget, opacity: 0 } : { scale: 1, opacity: 1 }}
-        transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], opacity: { duration: 0.08 } }}
+        transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], opacity: { duration: 0.06 } }}
         style={{ willChange: 'transform, opacity', transformOrigin: 'center center' }}
       >
         <Counter
@@ -130,7 +130,7 @@ export function LoadingScreen({ onEnter }) {
           className="absolute inset-0 z-[510] pointer-events-none bg-white"
           initial={{ opacity: 0 }}
           animate={{ opacity: [0, 1, 1, 0] }}
-          transition={{ duration: 1.8, times: [0, 0.2, 0.6, 1], ease: 'easeInOut' }}
+          transition={{ duration: 1.0, times: [0, 0.15, 0.5, 1], ease: 'easeInOut' }}
         />
       )}
     </motion.div>

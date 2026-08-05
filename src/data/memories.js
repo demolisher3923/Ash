@@ -3,8 +3,8 @@ export const TIMELINE_MILESTONES = [
     id: 1,
     date: "29 November 2024",
     title: "The First Hello",
-    description: "We met in college, and what seemed like an ordinary day quietly became the beginning of something special. It was our very first conversation, a simple interaction that neither of us probably realized would grow into such a wonderful friendship. Looking back now, that small \"hello\" became the first page of a story filled with countless memories. \"Every friendship starts with a single conversation. Ours started here.\"",
-    short: "We met in college, and an ordinary day quietly became the start of something special.",
+    description: "We met in college, and what seemed like an ordinary conversation quietly became the beginning of a wonderful friendship. Looking back now, that simple hello became the first page of many unforgettable memories.",
+    short: "We met in college, and an ordinary conversation became the first page of something special.",
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop",
     sticker: "memory-spark"
   },
@@ -12,17 +12,17 @@ export const TIMELINE_MILESTONES = [
     id: 2,
     date: "21 December 2024",
     title: "The Night We Forgot to Sleep",
-    description: "Assignment submissions were due the next morning, and we both had endless work to finish. Instead of stressing alone, we helped each other through the night, sharing ideas, encouragement, and lots of conversations. Somewhere between the reports and deadlines, the work became secondary. We stayed awake until almost 4:00 AM, and even after saying \"bye\" nearly ten times, neither of us actually wanted to end the conversation. Somehow, after barely sleeping, we still managed to reach college at 10:00 AM. That night wasn't just about assignments. It was the night our friendship grew a little stronger. \"Sometimes the best memories are made when you're supposed to be working.\"",
-    short: "An all-nighter of assignments turned into the night our friendship grew a little stronger.",
+    description: "Assignments, reports, and deadlines kept us awake until almost 4 AM, yet somehow we kept talking after saying goodbye countless times. That night wasn’t just about college work. It was the night our friendship grew stronger.",
+    short: "An all-night of assignments that turned into a memory we still laugh about.",
     image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600&auto=format&fit=crop",
     sticker: "laugh-spark"
   },
   {
     id: 3,
     date: "8 March 2025",
-    title: "An Evening at Kankaria Lake",
-    description: "With all the college submissions finally behind us, we decided to spend an evening at Kankaria Lake. It was the first time we hung out outside college, and it couldn't have been better. We played UNO, teased each other over the smallest things, laughed at random jokes, shared endless gossip, and simply enjoyed being there. There was nothing extraordinary about the day, yet it became unforgettable because of the company. It was one of those rare evenings where time seemed to slow down, and every moment felt worth remembering. \"Some places become special because of the people you're with.\"",
-    short: "UNO, endless gossip, and the first hangout outside college at Kankaria Lake.",
+    title: "An Evening at Kankaria",
+    description: "Our first outing after submissions finally ended. UNO, endless gossip, teasing each other, and a peaceful evening that turned into one of my favorite memories.",
+    short: "UNO, endless gossip, and a peaceful evening at Kankaria.",
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=600&auto=format&fit=crop",
     sticker: "friendship-hug"
   },
@@ -30,17 +30,17 @@ export const TIMELINE_MILESTONES = [
     id: 4,
     date: "22 September 2025",
     title: "Garba, Laughter & Endless Energy",
-    description: "College Garba was one of the most colorful and energetic days we ever shared. We danced until we were completely exhausted, clicked countless photos, laughed nonstop, and somehow still had enough energy to keep going. Among all the music, lights, and celebrations, one thing stood out to me the most… you looked absolutely beautiful that day. It's a memory filled with happiness, laughter, and moments I'll always cherish. \"Some memories don't need perfect words. They just need a smile.\"",
-    short: "Dancing till we dropped, laughing till it hurt, and you looking absolutely beautiful.",
+    description: "A day full of dancing, photos, laughter, and unforgettable moments. Among everything happening around us, one thing I still remember most is how genuinely happy you looked.",
+    short: "Dancing, photos, and one of my favorite days together.",
     image: "https://images.unsplash.com/photo-1531747118685-ca8fa6e08806?q=80&w=600&auto=format&fit=crop",
     sticker: "adventure-star"
   },
   {
     id: 5,
     date: "17 January 2026",
-    title: "A Trip to Remember",
-    description: "This was our first proper trip together. We visited the Siddhivinayak Temple, spent the day exploring, talking about everything and nothing, and simply enjoying each other's company after what felt like a long time apart. The journey back was just as memorable as the trip itself. Sitting together on the bus, talking all the way home, made the day feel like it ended too quickly. Sometimes, the destination isn't what stays with you the longest. It's the conversations shared along the way. \"The best journeys are measured in conversations, not kilometers.\"",
-    short: "Siddhivinayak, long talks, and a bus ride home we wished never ended.",
+    title: "A Journey Worth Remembering",
+    description: "Our visit to Siddhivinayak Temple became much more than a trip. It was a day filled with meaningful conversations, peaceful moments, and a bus ride home that somehow felt too short.",
+    short: "A simple trip that turned into one of our most meaningful days together.",
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=600&auto=format&fit=crop",
     sticker: "birthday-cheers"
   }
