@@ -31,7 +31,7 @@ export const Timeline = ({ data, title = "Friendship Chronicle", subtitle = "A t
     >
       <div className="max-w-7xl mx-auto py-20 px-4 md:px-8 lg:px-10 text-center md:text-left z-10 relative">
         <span className="text-[10px] md:text-xs font-bold font-mono text-purple-400 tracking-widest uppercase block mb-2">
-          Aesha OS v22.0 • Aceternity UI Timeline Engine
+          Aesha v22.0 • Aceternity UI Timeline Engine
         </span>
         <BlurText
           text={title}

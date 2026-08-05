@@ -69,7 +69,7 @@ export function VideoMontage({ isUnlocked = false, autoPlayTrigger = 0 }) {
       {/* Title */}
       <FadeContent y={24} duration={0.6} className="text-center mb-10 z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha OS v22.0 • Cinematic Feed
+          Aesha v22.0 • Cinematic Feed
         </span>
         <BlurText
           text="Special Birthday Wish"

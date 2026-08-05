@@ -11,7 +11,6 @@ import Timeline from './sections/Timeline';
 import GitHubParody from './sections/GitHubParody';
 import MemoryGallery from './sections/MemoryGallery';
 import MemoryCapsules from './sections/MemoryCapsules';
-import SecretVault from './sections/SecretVault';
 import BirthdayLetter from './sections/BirthdayLetter';
 import BirthdayCake from './sections/BirthdayCake';
 import VideoMontage from './sections/VideoMontage';
@@ -55,9 +54,7 @@ export function App() {
             <MemoryCapsules />
           </div>
 
-          <div id="vault-section">
-            <SecretVault />
-          </div>
+          {/* Vault removed */}
 
           <div id="letter-section">
             <BirthdayLetter />

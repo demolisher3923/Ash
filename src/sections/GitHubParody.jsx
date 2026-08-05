@@ -282,7 +282,7 @@ export function GitHubParody() {
             <div className="flex justify-between items-center mb-4 border-b border-purple-500/20 pb-3">
               <div className="flex items-center gap-2 text-purple-400">
                 <Terminal className="w-5 h-5 animate-pulse" />
-                <span className="font-bold text-sm">AESHA OS - DIAGNOSTIC SYSTEM LOGS</span>
+                <span className="font-bold text-sm">AESHA - DIAGNOSTIC SYSTEM LOGS</span>
               </div>
               <button 
                 onClick={() => setShowDebugLogs(false)} 

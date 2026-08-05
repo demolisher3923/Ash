@@ -10,7 +10,10 @@ import ShinyText from '../components/reactbits/ShinyText';
 
 export function Hero() {
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [celebrated, setCelebrated] = useState(false);
   const heroRef = useRef(null);
+  const confettiCanvasRef = useRef(null);
+  const wasCountingRef = useRef(false);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -41,16 +44,55 @@ export function Hero() {
     return () => clearInterval(interval);
   }, []);
 
+  // Trigger falling confetti once when the "Birthday Boot" countdown actively
+  // completes (never immediately after the hero/loading finishes).
+  useEffect(() => {
+    const isZero =
+      countdown.days === 0 && countdown.hours === 0 && countdown.minutes === 0 && countdown.seconds === 0;
+
+    if (isZero && wasCountingRef.current && !celebrated && confettiCanvasRef.current && heroRef.current) {
+      setCelebrated(true);
+
+      // create a confetti instance bound to the hero canvas
+      const myConfetti = confetti.create(confettiCanvasRef.current, { resize: true, useWorker: true });
+
+      const duration = 3000;
+      const end = Date.now() + duration;
+
+      function frame() {
+        // spawn a moderate burst from a random horizontal position spanning the hero
+        myConfetti({
+          particleCount: 12,
+          startVelocity: 20,
+          gravity: 0.6,
+          ticks: 200,
+          spread: 120,
+          origin: { x: Math.random(), y: Math.random() * 0.35 }
+        });
+
+        // also spawn some slower, larger pieces appearing across the middle area
+        myConfetti({
+          particleCount: 6,
+          startVelocity: 6,
+          gravity: 0.4,
+          ticks: 300,
+          spread: 160,
+          origin: { x: Math.random(), y: 0.35 + Math.random() * 0.5 }
+        });
+
+        if (Date.now() < end) requestAnimationFrame(frame);
+      }
+
+      frame();
+    }
+
+    if (!isZero) {
+      wasCountingRef.current = true;
+    }
+  }, [countdown, celebrated]);
+
   const handleStartJourney = () => {
     playClick();
-    
-    // Massive confetti spray
-    confetti({
-      particleCount: 150,
-      spread: 80,
-      origin: { y: 0.6 }
-    });
-
     // Scroll to timeline section
     const nextSection = document.getElementById('timeline-section');
     if (nextSection) {
@@ -60,6 +102,8 @@ export function Hero() {
 
   return (
     <section ref={heroRef} className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden py-16 px-4 select-none bg-[#0c0a0f]">
+      {/* Confetti canvas overlay covering the hero */}
+      <canvas ref={confettiCanvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-30" />
       {/* Primary Aurora Background FX */}
       <Aurora
         className="opacity-95"
@@ -92,12 +136,12 @@ export function Hero() {
           className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/10 border border-white/15 rounded-full text-xs font-semibold text-purple-300 font-heading tracking-wide mb-2 backdrop-blur-md shadow-lg"
         >
           <Heart className="w-3.5 h-3.5 text-pink-400 fill-pink-400 animate-pulse" />
-          <span>AESHA OS v22.0 • BEST FRIEND EDITION</span>
+          <span>AESHA v22.0 • BEST FRIEND EDITION</span>
         </motion.div>
 
         <div className="space-y-4">
           <BlurText
-            text="Aesha OS v22.0"
+            text="Aesha v22.0"
             className="justify-center text-4xl sm:text-5xl md:text-7xl font-extrabold font-heading tracking-tight leading-none text-white drop-shadow-2xl"
             delay={0.08}
             duration={0.8}

@@ -244,7 +244,7 @@ export function BirthdayCake({ onCakeCut }) {
 
       <FadeContent y={30} duration={0.65} className="relative z-10 w-full max-w-2xl text-center">
         <span className="text-[10px] md:text-xs font-bold font-mono text-amber-300 tracking-widest uppercase">
-          Aesha OS v22.0 • Celebration Trigger
+          Aesha v22.0 • Celebration Trigger
         </span>
         <h2 className="mt-2 text-3xl md:text-5xl font-heading font-extrabold text-white tracking-tight">
           Birthday Cake Ritual

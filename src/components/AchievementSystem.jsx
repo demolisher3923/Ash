@@ -159,7 +159,7 @@ export function AchievementSystem() {
             {/* Header */}
             <div className="flex justify-between items-center mb-6">
               <div>
-                <h3 className="text-xl font-bold font-heading text-white">Aesha OS Achievements</h3>
+                <h3 className="text-xl font-bold font-heading text-white">Aesha Achievements</h3>
                 <p className="text-xs text-gray-400 mt-1">Unlock hidden Easter Eggs across the OS</p>
               </div>
               <button

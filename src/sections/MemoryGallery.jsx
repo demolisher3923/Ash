@@ -39,7 +39,7 @@ export function MemoryGallery() {
       <div className="absolute bottom-[8%] right-[12%] w-[280px] h-[280px] rounded-full bg-pink-500/10 blur-3xl" />
       <div className="w-full max-w-5xl text-left mb-12 relative z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha OS v22.0 • Visual scrapbook
+          Aesha v22.0 • Visual scrapbook
         </span>
         <BlurText
           text="Interactive Gallery"

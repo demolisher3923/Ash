@@ -6,7 +6,7 @@ import ShinyText from './reactbits/ShinyText';
 const TRACKS = [
   {
     id: 'procedural',
-    title: 'Aesha OS Ambient Pad',
+    title: 'Aesha Ambient Pad',
     artist: 'Procedural Synthesizer',
     url: 'synth'
   },
@@ -171,7 +171,7 @@ export function AudioPlayer() {
               <Sparkles className="w-3 h-3 text-pink-400" />
               Select Soundtrack
             </p>
-            <span className="text-[9px] font-mono text-gray-400">AESHA OS AUDIO</span>
+            <span className="text-[9px] font-mono text-gray-400">AESHA AUDIO</span>
           </div>
 
           {TRACKS.map((t, idx) => (

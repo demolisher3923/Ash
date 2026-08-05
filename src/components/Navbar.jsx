@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { id: 'github-section', label: 'GitHub', icon: GitBranch },
   { id: 'gallery-section', label: 'Gallery', icon: Image },
   { id: 'capsules-section', label: 'Capsules', icon: Heart },
-  { id: 'vault-section', label: 'Vault', icon: Lock },
+  // vault removed
   { id: 'letter-section', label: 'Letter', icon: Mail },
   { id: 'cake-section', label: 'Cake', icon: Heart },
   { id: 'montage-section', label: 'Wish', icon: Film }
@@ -112,7 +112,7 @@ export function Navbar() {
             {/* Header branding */}
             <div className="absolute top-6 left-6 flex items-center gap-2">
               <Sparkles className="w-4.5 h-4.5 text-pink-400" />
-              <span className="font-heading font-extrabold text-sm text-white tracking-wide uppercase">Aesha OS v22.0</span>
+              <span className="font-heading font-extrabold text-sm text-white tracking-wide uppercase">Aesha v22.0</span>
             </div>
 
             <div className="flex flex-col gap-2.5 w-full max-w-[280px] mt-10 max-h-[75vh] overflow-y-auto pr-1">

@@ -56,7 +56,7 @@ export function MemoryCapsules() {
       {/* Title */}
       <div className="text-center mb-12 z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha OS v22.0 • Emotional Care Package
+          Aesha v22.0 • Emotional Care Package
         </span>
         <BlurText
           text="Memory Capsules"
@@ -146,7 +146,7 @@ export function MemoryCapsules() {
                     {currentCapsule.title}
                   </h4>
                   <p className="text-xs text-gray-400 mt-1 font-mono uppercase tracking-widest">
-                    Aesha OS • Mood Filter Active
+                    Aesha • Mood Filter Active
                   </p>
 
                   <p className="text-xs md:text-sm text-gray-300 leading-relaxed mt-4 bg-white/5 p-4 rounded-2xl border border-white/5 shadow-inner max-h-[160px] overflow-y-auto pr-1">

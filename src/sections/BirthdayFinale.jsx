@@ -4,6 +4,7 @@ import { Sparkles, Heart, RotateCcw } from 'lucide-react';
 import { setAmbientVolume, playAchievement, playClick } from '../utils/sound';
 import confetti from 'canvas-confetti';
 import Aurora from '../components/reactbits/Aurora';
+import ShinyText from '../components/reactbits/ShinyText';
 
 const FINALE_LINES = [
   "Out of all the people in this world,",
@@ -14,49 +15,51 @@ const FINALE_LINES = [
   "Happy Birthday Aesha ❤️"
 ];
 
-const BALLOONS = [
-  { left: '6%', dur: 10, delay: 0, drift: 36, sway: 9, size: 'w-11 h-13', color: '#f472b6', dark: '#be185d' },
-  { left: '18%', dur: 12, delay: 2, drift: -30, sway: -10, size: 'w-9 h-11', color: '#a855f7', dark: '#6b21a8' },
-  { left: '30%', dur: 9, delay: 4, drift: 48, sway: 12, size: 'w-12 h-14', color: '#fbbf24', dark: '#b45309' },
-  { left: '46%', dur: 13, delay: 1, drift: -42, sway: -8, size: 'w-10 h-12', color: '#38bdf8', dark: '#0369a1' },
-  { left: '60%', dur: 10.5, delay: 3, drift: 30, sway: 10, size: 'w-12 h-14', color: '#34d399', dark: '#047857' },
-  { left: '74%', dur: 11.5, delay: 0.5, drift: -34, sway: -11, size: 'w-9 h-11', color: '#fb7185', dark: '#be123c' },
-  { left: '88%', dur: 9.5, delay: 5, drift: 40, sway: 9, size: 'w-11 h-13', color: '#c084fc', dark: '#7e22ce' }
-];
+const HEART_PATH = 'M167 72c19,-38 37,-56 75,-56 42,0 76,33 76,75 0,76 -76,151 -151,227 -76,-76 -151,-151 -151,-227 0,-42 33,-75 75,-75 38,0 57,18 76,56z';
 
-function BalloonField() {
-  const rise = () => -(window.innerHeight + 260);
+function CelebrationHeart() {
+  const heartRef = useRef(null);
+
+  useEffect(() => {
+    const heartShape = confetti.shapeFromPath({ path: HEART_PATH });
+    const burst = () => {
+      const el = heartRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      confetti({
+        particleCount: 40,
+        spread: 80,
+        startVelocity: 26,
+        scalar: 1.1,
+        ticks: 140,
+        origin: {
+          x: (rect.left + rect.width / 2) / window.innerWidth,
+          y: (rect.top + rect.height / 2) / window.innerHeight
+        },
+        shapes: [heartShape, 'circle'],
+        colors: ['#f472b6', '#fbbf24', '#a855f7', '#ffffff']
+      });
+    };
+    const first = window.setTimeout(burst, 1400);
+    const interval = window.setInterval(burst, 3200);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(interval);
+    };
+  }, []);
+
   return (
-    <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
-      {BALLOONS.map((b, i) => (
-        <motion.div
-          key={i}
-          className={`absolute ${b.size}`}
-          style={{ left: b.left, bottom: -170 }}
-          initial={{ y: 0, opacity: 0 }}
-          animate={{
-            y: rise(),
-            opacity: [0, 1, 1, 0],
-            x: [0, b.drift, -b.drift, 0]
-          }}
-          transition={{ duration: b.dur, delay: b.delay, repeat: Infinity, ease: 'linear' }}
-        >
-          <motion.div
-            animate={{ rotate: [0, b.sway, 0, -b.sway, 0] }}
-            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-full h-full"
-          >
-            <div
-              className="balloon w-full h-full"
-              style={{
-                background: `radial-gradient(circle at 32% 24%, rgba(255,255,255,0.9) 0%, ${b.color} 42%, ${b.dark} 100%)`
-              }}
-            >
-              <span className="balloon-string" />
-            </div>
-          </motion.div>
-        </motion.div>
-      ))}
+    <div className="relative inline-flex items-center justify-center mb-2">
+      <div className="absolute inset-0 rounded-full bg-pink-500/40 blur-2xl animate-pulse" />
+      <motion.div
+        ref={heartRef}
+        animate={{ scale: [1, 1.22, 1, 1.08, 1], rotate: [0, -8, 8, 0] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+        className="relative z-10"
+      >
+        <Heart className="w-14 h-14 md:w-20 md:h-20 text-pink-500 fill-pink-500 drop-shadow-[0_0_20px_rgba(244,114,182,0.9)]" />
+      </motion.div>
+      <Sparkles className="absolute -top-1 -right-4 z-10 w-5 h-5 text-yellow-300 animate-pulse" />
     </div>
   );
 }
@@ -275,8 +278,7 @@ export function BirthdayFinale() {
       ref={containerRef}
       className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#0c0a0f] py-20 px-4 select-none overflow-hidden"
     >
-      {/* Climax balloon field */}
-      {isInView && <BalloonField />}
+      {/* Climax heart + confetti logo */}
 
       {/* Background Aurora FX */}
       <Aurora className="opacity-70" colorStops={['#f472b6', '#a855f7', '#fbbf24']} speed={0.9} intensity={0.45} />
@@ -295,17 +297,33 @@ export function BirthdayFinale() {
           <div className="space-y-4 md:space-y-6">
             {FINALE_LINES.map((line, idx) => {
               const isLast = idx === FINALE_LINES.length - 1;
+              if (isLast) {
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, scale: 0.95, y: 30 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{ duration: 1.0, delay: idx * 0.8 }}
+                    className="flex flex-col items-center gap-6 py-4"
+                  >
+                    <CelebrationHeart />
+                    <ShinyText
+                      text={line}
+                      shineColor="#fbbf24"
+                      color="#f0abfc"
+                      speed={3.2}
+                      className="text-4xl md:text-6xl font-extrabold font-heading tracking-tight drop-shadow-2xl"
+                    />
+                  </motion.div>
+                );
+              }
               return (
                 <motion.p
                   key={idx}
                   initial={{ opacity: 0, scale: 0.95, y: 30 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ duration: 1.0, delay: idx * 0.8 }}
-                  className={`tracking-tight ${
-                    isLast
-                      ? 'text-4xl md:text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-300 drop-shadow-2xl py-4 font-heading'
-                      : 'text-lg md:text-2xl text-gray-300 font-light leading-relaxed'
-                  }`}
+                  className="tracking-tight text-lg md:text-2xl text-gray-300 font-light leading-relaxed"
                 >
                   {line}
                 </motion.p>

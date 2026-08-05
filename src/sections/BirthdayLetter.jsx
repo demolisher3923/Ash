@@ -70,7 +70,7 @@ export function BirthdayLetter() {
       {/* Title */}
       <FadeContent y={24} duration={0.6} className="text-center mb-10 z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha OS v22.0 • The Core Module
+          Aesha v22.0 • The Core Module
         </span>
         <BlurText
           text="A Personal Letter"

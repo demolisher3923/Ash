@@ -1,41 +1,46 @@
 export const TIMELINE_MILESTONES = [
   {
     id: 1,
-    date: "September 15, 2021",
-    title: "The Spark: First Conversation",
-    description: "It started with a simple, slightly awkward greeting on a rainy Tuesday morning. We had no idea that a casual conversation about coffee and music would lead to a friendship that defies physics.",
+    date: "29 November 2024",
+    title: "The First Hello",
+    description: "We met in college, and what seemed like an ordinary day quietly became the beginning of something special. It was our very first conversation, a simple interaction that neither of us probably realized would grow into such a wonderful friendship. Looking back now, that small \"hello\" became the first page of a story filled with countless memories. \"Every friendship starts with a single conversation. Ours started here.\"",
+    short: "We met in college, and an ordinary day quietly became the start of something special.",
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop",
     sticker: "memory-spark"
   },
   {
     id: 2,
-    date: "November 3, 2021",
-    title: "The Breaking Point: First Inside Joke",
-    description: "A misspelled word in a lecture group chat. Normal people would have ignored it, but we laughed for three hours straight until our ribs hurt. That was the day the sarcasm engine booted up.",
+    date: "21 December 2024",
+    title: "The Night We Forgot to Sleep",
+    description: "Assignment submissions were due the next morning, and we both had endless work to finish. Instead of stressing alone, we helped each other through the night, sharing ideas, encouragement, and lots of conversations. Somewhere between the reports and deadlines, the work became secondary. We stayed awake until almost 4:00 AM, and even after saying \"bye\" nearly ten times, neither of us actually wanted to end the conversation. Somehow, after barely sleeping, we still managed to reach college at 10:00 AM. That night wasn't just about assignments. It was the night our friendship grew a little stronger. \"Sometimes the best memories are made when you're supposed to be working.\"",
+    short: "An all-nighter of assignments turned into the night our friendship grew a little stronger.",
     image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600&auto=format&fit=crop",
     sticker: "laugh-spark"
   },
   {
     id: 3,
-    date: "March 18, 2022",
-    title: "Best Friend Upgrade Complete",
-    description: "Successfully upgraded status to 'Best Friend v1.0'. No more filters, endless late-night debugging of life's complex errors, sharing secrets, and realizing we are basically the same person in different bodies.",
+    date: "8 March 2025",
+    title: "An Evening at Kankaria Lake",
+    description: "With all the college submissions finally behind us, we decided to spend an evening at Kankaria Lake. It was the first time we hung out outside college, and it couldn't have been better. We played UNO, teased each other over the smallest things, laughed at random jokes, shared endless gossip, and simply enjoyed being there. There was nothing extraordinary about the day, yet it became unforgettable because of the company. It was one of those rare evenings where time seemed to slow down, and every moment felt worth remembering. \"Some places become special because of the people you're with.\"",
+    short: "UNO, endless gossip, and the first hangout outside college at Kankaria Lake.",
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=600&auto=format&fit=crop",
     sticker: "friendship-hug"
   },
   {
     id: 4,
-    date: "October 24, 2023",
-    title: "The Ultimate Adventure",
-    description: "Remember that road trip when we got completely lost, took a wrong turn, and ended up eating ice cream under the stars at 2 AM? Proof that with you, even getting lost is a premium experience.",
+    date: "22 September 2025",
+    title: "Garba, Laughter & Endless Energy",
+    description: "College Garba was one of the most colorful and energetic days we ever shared. We danced until we were completely exhausted, clicked countless photos, laughed nonstop, and somehow still had enough energy to keep going. Among all the music, lights, and celebrations, one thing stood out to me the most… you looked absolutely beautiful that day. It's a memory filled with happiness, laughter, and moments I'll always cherish. \"Some memories don't need perfect words. They just need a smile.\"",
+    short: "Dancing till we dropped, laughing till it hurt, and you looking absolutely beautiful.",
     image: "https://images.unsplash.com/photo-1531747118685-ca8fa6e08806?q=80&w=600&auto=format&fit=crop",
     sticker: "adventure-star"
   },
   {
     id: 5,
-    date: "June 2026",
-    title: "Here's to the Future",
-    description: "Aesha OS v22.0 has successfully compiled and launched. From silly memes to major life breakthroughs, thank you for being the most stable framework in my life. Let's make this year legendary!",
+    date: "17 January 2026",
+    title: "A Trip to Remember",
+    description: "This was our first proper trip together. We visited the Siddhivinayak Temple, spent the day exploring, talking about everything and nothing, and simply enjoying each other's company after what felt like a long time apart. The journey back was just as memorable as the trip itself. Sitting together on the bus, talking all the way home, made the day feel like it ended too quickly. Sometimes, the destination isn't what stays with you the longest. It's the conversations shared along the way. \"The best journeys are measured in conversations, not kilometers.\"",
+    short: "Siddhivinayak, long talks, and a bus ride home we wished never ended.",
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=600&auto=format&fit=crop",
     sticker: "birthday-cheers"
   }
@@ -99,7 +104,7 @@ export const MEMORY_CAPSULES = [
     id: "stressed",
     label: "Open When You're Stressed",
     title: "Initialize Calm Mode 🍵",
-    message: "Aesha OS has detected a high CPU load! Let's shut down background processes. Take 5 deep breaths. Close your eyes. Remember: grades, code compile errors, and deadlines are temporary, but our laughs are permanent. Go drink some warm tea, take a tiny reset, and let everything fall into place.",
+    message: "Aesha has detected a high CPU load! Let's shut down background processes. Take 5 deep breaths. Close your eyes. Remember: grades, code compile errors, and deadlines are temporary, but our laughs are permanent. Go drink some warm tea, take a tiny reset, and let everything fall into place.",
     animation: "breathe-circle",
     media: "https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=600&auto=format&fit=crop"
   },
@@ -147,8 +152,8 @@ export const VAULT_QUESTIONS = [
   {
     id: 3,
     question: "Which version is launching for Aesha's 22nd birthday?",
-    options: ["Aesha OS v20.0", "Aesha OS v21.0", "Aesha OS v22.0", "Aesha OS v24.0"],
-    answer: "Aesha OS v22.0",
+    options: ["Aesha v20.0", "Aesha v21.0", "Aesha v22.0", "Aesha v24.0"],
+    answer: "Aesha v22.0",
     hint: "The version matches the birthday."
   }
 ];
@@ -164,7 +169,7 @@ export const MOCK_GUESTBOOK = [
   {
     id: 2,
     name: "Birthday Console",
-    message: "Aesha OS v22.0 launched successfully. Status: loved, celebrated, and fully upgraded.",
+    message: "Aesha v22.0 launched successfully. Status: loved, celebrated, and fully upgraded.",
     date: "June 13, 2026",
     avatar: "👦"
   },

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { TIMELINE_MILESTONES } from '../data/memories';
 import Aurora from '../components/reactbits/Aurora';
 import Waves from '../components/reactbits/Waves';
 import BlurText from '../components/reactbits/BlurText';
+import DecryptedText from '../components/reactbits/DecryptedText';
+import FadeContent from '../components/reactbits/FadeContent';
 import ShinyText from '../components/reactbits/ShinyText';
 
 const CARD_WIDTH = 320;
@@ -11,41 +13,122 @@ const CARD_GAP = 48;
 const STEP = CARD_WIDTH + CARD_GAP;
 const PER_STEP_VH = 80;
 
-function MilestoneCard({ milestone, index, count, isActive }) {
+function MemoryModal({ milestone, onClose }) {
+  useEffect(() => {
+    if (!milestone) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [milestone, onClose]);
+
   return (
-    <motion.div
-      animate={{ opacity: isActive ? 1 : 0.4, scale: isActive ? 1 : 0.96 }}
+    <AnimatePresence>
+      {milestone && (
+        <motion.div
+          key="memory-modal"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
+          className="fixed inset-0 z-[500] flex items-center justify-center overflow-y-auto bg-black/85 backdrop-blur-xl p-4 py-10"
+          onClick={onClose}
+        >
+          <Aurora className="opacity-70" colorStops={['#a855f7', '#f472b6', '#38bdf8']} speed={0.7} amplitude={0.8} />
+
+          <motion.div
+            initial={{ scale: 0.92, y: 30, opacity: 0 }}
+            animate={{ scale: 1, y: 0, opacity: 1 }}
+            exit={{ scale: 0.92, y: 30, opacity: 0 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className="relative z-10 w-full max-w-2xl glass-premium border-white/10 rounded-3xl p-6 md:p-10 shadow-2xl my-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={onClose}
+              aria-label="Close memory"
+              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors"
+            >
+              ✕
+            </button>
+
+            <div className="text-center">
+              <DecryptedText
+                text={`Chapter ${String(milestone.id).padStart(2, '0')} • ${milestone.date}`}
+                className="text-[10px] md:text-xs font-mono font-bold uppercase tracking-widest text-pink-400"
+                sequential
+                speed={30}
+              />
+              <BlurText
+                text={milestone.title}
+                className="mt-3 text-2xl md:text-4xl font-extrabold font-heading text-white tracking-tight leading-tight"
+              />
+              <div className="mt-5 mx-auto h-px w-16 bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 rounded-full" />
+              <FadeContent className="mt-6">
+                <p className="text-sm md:text-base text-gray-300 leading-relaxed">
+                  {milestone.description}
+                </p>
+              </FadeContent>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function MilestoneCard({ milestone, index, count, isActive, onOpen }) {
+  return (
+    <motion.button
+      type="button"
+      onClick={() => onOpen(milestone)}
+      animate={{ opacity: isActive ? 1 : 0.45, scale: isActive ? 1 : 0.96 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className={`w-full rounded-2xl p-5 border transition-colors duration-500 ${
-        isActive ? 'glass-premium border-pink-500/30 shadow-2xl' : 'glass border-white/5'
+      className={`group w-full cursor-pointer rounded-2xl p-4 border text-left transition-colors duration-500 ${
+        isActive ? 'glass-premium border-pink-500/30 shadow-2xl' : 'glass border-white/5 hover:border-pink-500/25'
       }`}
     >
       <span className={`text-[9px] md:text-[10px] font-mono font-bold tracking-wide uppercase transition-colors duration-500 ${isActive ? 'text-pink-400' : 'text-gray-500'}`}>
         Step {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')} • {milestone.date}
       </span>
-      <h3 className={`mt-1.5 text-base md:text-lg font-heading font-bold leading-snug transition-colors duration-500 ${isActive ? 'text-white' : 'text-gray-400'}`}>
+      <h3 className={`mt-1.5 text-base md:text-lg font-heading font-bold leading-snug transition-colors duration-500 ${isActive ? 'text-white' : 'text-gray-400 group-hover:text-gray-200'}`}>
         {milestone.title}
       </h3>
-      <p className={`mt-2 text-[11px] md:text-xs leading-relaxed transition-colors duration-500 ${isActive ? 'text-gray-300' : 'text-gray-500'}`}>
-        {milestone.description}
+      <p className={`mt-1.5 text-[11px] md:text-xs leading-relaxed line-clamp-2 transition-colors duration-500 ${isActive ? 'text-gray-300' : 'text-gray-500'}`}>
+        {milestone.short || milestone.description}
       </p>
-    </motion.div>
+      <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold font-mono uppercase tracking-wider text-pink-400 opacity-0 group-hover:opacity-100 transition-opacity">
+        Read memory →
+      </span>
+    </motion.button>
   );
 }
 
-function MobileMilestoneCard({ milestone, index, count }) {
+function MobileMilestoneCard({ milestone, index, count, onOpen }) {
   return (
-    <div className="glass w-full rounded-2xl p-4 border border-white/10 shadow-lg">
+    <motion.button
+      type="button"
+      onClick={() => onOpen(milestone)}
+      className="group w-full cursor-pointer glass rounded-2xl p-4 border border-white/10 shadow-lg text-left hover:border-pink-500/30 transition-colors"
+    >
       <span className="text-[9px] font-mono font-bold tracking-wide uppercase text-pink-400">
         Step {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')} • {milestone.date}
       </span>
-      <h3 className="mt-1.5 text-sm font-heading font-bold leading-snug text-white">
+      <h3 className="mt-1 text-sm font-heading font-bold leading-snug text-white">
         {milestone.title}
       </h3>
-      <p className="mt-2 text-[11px] leading-relaxed text-gray-300">
-        {milestone.description}
+      <p className="mt-1 text-[11px] leading-relaxed text-gray-400 line-clamp-2">
+        {milestone.short || milestone.description}
       </p>
-    </div>
+      <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold font-mono uppercase tracking-wider text-pink-400">
+        Read full memory →
+      </span>
+    </motion.button>
   );
 }
 
@@ -62,6 +145,7 @@ export function Timeline() {
   });
   const [activeIdx, setActiveIdx] = useState(0);
   const [mobileActiveIdx, setMobileActiveIdx] = useState(0);
+  const [selectedMilestone, setSelectedMilestone] = useState(null);
   const desktopRef = useRef(null);
   const mobileRef = useRef(null);
   const mobileDotPositions = useRef([]);
@@ -154,9 +238,9 @@ export function Timeline() {
       >
         <div className="sticky top-0 h-screen flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="relative z-20 pt-10 md:pt-14 text-center px-4">
+          <div className="relative z-20 pt-8 md:pt-10 text-center px-4">
             <span className="text-[9px] md:text-[10px] font-bold font-mono text-purple-400 tracking-widest uppercase">
-              Aesha OS v22.0 • Friendship Chronicle
+              Aesha v22.0 • Friendship Chronicle
             </span>
             <BlurText
               text="Friendship Chronicle"
@@ -164,8 +248,8 @@ export function Timeline() {
               delay={0.08}
               duration={0.8}
             />
-            <p className="text-xs md:text-sm text-gray-300 mt-4 max-w-xl mx-auto font-sans leading-relaxed">
-              <ShinyText text="Scroll to travel through time. Every milestone lights up as you visit it." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
+            <p className="text-xs md:text-sm text-gray-300 mt-3 max-w-xl mx-auto font-sans leading-relaxed">
+              <ShinyText text="Scroll to travel through time. Tap any memory to relive it in full." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
             </p>
           </div>
 
@@ -198,7 +282,7 @@ export function Timeline() {
                   >
                     {/* Top half: cards above the line */}
                     <div className={`w-full flex-1 min-h-0 flex items-end justify-center px-4 pb-7 ${isAbove ? '' : 'pointer-events-none opacity-0'}`}>
-                      {isAbove && <MilestoneCard milestone={m} index={i} count={n} isActive={isActive} />}
+                      {isAbove && <MilestoneCard milestone={m} index={i} count={n} isActive={isActive} onOpen={setSelectedMilestone} />}
                     </div>
 
                     {/* Node dot on the line */}
@@ -214,7 +298,7 @@ export function Timeline() {
 
                     {/* Bottom half: cards below the line */}
                     <div className={`w-full flex-1 min-h-0 flex items-start justify-center px-4 pt-7 ${isAbove ? 'pointer-events-none opacity-0' : ''}`}>
-                      {!isAbove && <MilestoneCard milestone={m} index={i} count={n} isActive={isActive} />}
+                      {!isAbove && <MilestoneCard milestone={m} index={i} count={n} isActive={isActive} onOpen={setSelectedMilestone} />}
                     </div>
                   </div>
                 );
@@ -244,13 +328,13 @@ export function Timeline() {
       <div className="md:hidden relative px-5 pt-20 pb-24">
         <div className="text-center mb-12">
           <span className="text-[9px] font-bold font-mono text-purple-400 tracking-widest uppercase">
-            Aesha OS v22.0 • Friendship Chronicle
+            Aesha v22.0 • Friendship Chronicle
           </span>
           <h2 className="mt-2 text-3xl font-extrabold font-heading text-white tracking-tight leading-none">
             Friendship Chronicle
           </h2>
           <p className="text-xs text-gray-300 mt-3 leading-relaxed">
-            <ShinyText text="Every milestone lights up as you scroll past it." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
+            <ShinyText text="Every milestone lights up as you scroll. Tap one to relive it in full." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
           </p>
         </div>
 
@@ -284,13 +368,16 @@ export function Timeline() {
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.5, ease: 'easeOut' }}
                 >
-                  <MobileMilestoneCard milestone={m} index={i} count={n} />
+                  <MobileMilestoneCard milestone={m} index={i} count={n} onOpen={setSelectedMilestone} />
                 </motion.div>
               </div>
             ))}
           </div>
         </div>
       </div>
+
+      {/* Fullscreen memory reveal */}
+      <MemoryModal milestone={selectedMilestone} onClose={() => setSelectedMilestone(null)} />
     </section>
   );
 }
