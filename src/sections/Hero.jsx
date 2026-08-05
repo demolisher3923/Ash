@@ -53,9 +53,7 @@ export function Hero() {
 
     // Scroll to timeline section
     const nextSection = document.getElementById('timeline-section');
-    if (nextSection && window.lenis) {
-      window.lenis.scrollTo(nextSection);
-    } else if (nextSection) {
+    if (nextSection) {
       nextSection.scrollIntoView({ behavior: 'smooth' });
     }
   };

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import useLenis from './hooks/useLenis';
 
 // Floating Widgets
 import CustomCursor from './components/CustomCursor';
@@ -21,9 +20,6 @@ import BirthdayFinale from './sections/BirthdayFinale';
 export function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const [hasCutCake, setHasCutCake] = useState(false);
-
-  // Enable Lenis Smooth Scroll
-  useLenis();
 
   return (
     <>
@@ -75,11 +71,7 @@ export function App() {
                 setTimeout(() => {
                   const montageSection = document.getElementById('montage-section');
                   if (!montageSection) return;
-                  if (window.lenis) {
-                    window.lenis.scrollTo(montageSection);
-                  } else {
-                    montageSection.scrollIntoView({ behavior: 'smooth' });
-                  }
+                  montageSection.scrollIntoView({ behavior: 'smooth' });
                 }, 200);
               }}
             />

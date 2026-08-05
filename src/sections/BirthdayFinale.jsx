@@ -267,11 +267,7 @@ export function BirthdayFinale() {
 
   const handleReplay = () => {
     playClick();
-    if (window.lenis) {
-      window.lenis.scrollTo(0);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (

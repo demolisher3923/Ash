@@ -61,16 +61,11 @@ export function Timeline() {
     }
   });
   const [activeIdx, setActiveIdx] = useState(0);
-  const [viewportH, setViewportH] = useState(0);
+  const [mobileActiveIdx, setMobileActiveIdx] = useState(0);
   const desktopRef = useRef(null);
+  const mobileRef = useRef(null);
+  const mobileDotPositions = useRef([]);
   const n = milestones.length;
-
-  useEffect(() => {
-    const update = () => setViewportH(window.innerHeight);
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
 
   useEffect(() => {
     const onReload = () => {
@@ -85,14 +80,39 @@ export function Timeline() {
     };
   }, []);
 
+  // Measure each mobile dot's position along the rail so dots light up
+  // exactly when the fill line reaches them (cards have uneven heights).
+  useEffect(() => {
+    const measure = () => {
+      const container = mobileRef.current;
+      if (!container) return;
+      const total = container.offsetHeight;
+      const dots = container.querySelectorAll('[data-milestone-dot]');
+      mobileDotPositions.current = Array.from(dots).map((el) =>
+        total > 0 ? el.offsetTop / total : 0
+      );
+    };
+    measure();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measure);
+    }
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [n]);
+
   const { scrollYProgress } = useScroll({
     target: desktopRef,
     offset: ['start start', 'end end']
   });
 
+  // Mobile: vertical line fill + dot highlight driven directly by scroll (no per-tick state)
+  const { scrollYProgress: mobileProgress } = useScroll({
+    target: mobileRef,
+    offset: ['start 75%', 'end 55%']
+  });
+  const mobileLineFill = useTransform(mobileProgress, [0, 1], [0, 1]);
+
   const trackX = useTransform(scrollYProgress, [0, 1], [0, -(Math.max(n - 1, 0) * STEP)]);
-  const sectionTravelPx = Math.max(0, (n * PER_STEP_VH * viewportH) / 100 - viewportH);
-  const pinY = useTransform(scrollYProgress, [0, 1], [0, sectionTravelPx]);
   // Motion value drives the progress line directly — no React state on every scroll tick
   const progressFill = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
@@ -103,6 +123,21 @@ export function Timeline() {
     if (idx !== activeIdx) setActiveIdx(idx);
   });
 
+  useMotionValueEvent(mobileProgress, 'change', (v) => {
+    if (n === 0) return;
+    const positions = mobileDotPositions.current;
+    let idx = 0;
+    if (positions.length === n) {
+      for (let i = 0; i < n; i++) {
+        if (v >= positions[i]) idx = i;
+      }
+    } else {
+      const rawProgress = v * (n - 1);
+      idx = Math.min(n - 1, Math.max(0, Math.floor(rawProgress + 0.0001)));
+    }
+    if (idx !== mobileActiveIdx) setMobileActiveIdx(idx);
+  });
+
   if (n === 0) return null;
 
   return (
@@ -111,16 +146,13 @@ export function Timeline() {
       <Aurora className="opacity-50 pointer-events-none" colorStops={['#a855f7', '#f472b6', '#38bdf8']} speed={0.8} amplitude={0.6} />
       <Waves lineColor="#a855f7" waveSpeedX={0.008} waveSpeedY={0.004} waveAmpX={20} waveAmpY={10} xGap={10} yGap={30} className="opacity-30 pointer-events-none" />
 
-      {/* Desktop: pinned horizontal timeline (scroll-linked transforms, no state churn) */}
+      {/* Desktop: pinned horizontal timeline (sticky viewport + scroll-linked transforms) */}
       <div
         ref={desktopRef}
         style={{ height: `${n * PER_STEP_VH}vh` }}
         className="relative hidden md:block"
       >
-        <motion.div
-          style={{ y: pinY }}
-          className="absolute top-0 left-0 right-0 h-screen flex flex-col overflow-hidden"
-        >
+        <div className="sticky top-0 h-screen flex flex-col overflow-hidden">
           {/* Header */}
           <div className="relative z-20 pt-10 md:pt-14 text-center px-4">
             <span className="text-[9px] md:text-[10px] font-bold font-mono text-purple-400 tracking-widest uppercase">
@@ -205,10 +237,10 @@ export function Timeline() {
               />
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Mobile: vertical timeline (plain document flow + IO-driven reveals = no scroll lag) */}
+      {/* Mobile: vertical timeline (plain document flow + scroll-driven line/dots) */}
       <div className="md:hidden relative px-5 pt-20 pb-24">
         <div className="text-center mb-12">
           <span className="text-[9px] font-bold font-mono text-purple-400 tracking-widest uppercase">
@@ -222,16 +254,38 @@ export function Timeline() {
           </p>
         </div>
 
-        <div className="relative max-w-xl mx-auto">
+        <div ref={mobileRef} className="relative max-w-xl mx-auto">
           {/* Vertical rail */}
           <div className="absolute left-[1.35rem] top-1 bottom-1 w-[2px] -translate-x-1/2 bg-white/10 rounded-full" />
+
+          {/* Progress fill line (transform-driven, no re-renders) */}
+          <motion.div
+            style={{ scaleY: mobileLineFill }}
+            className="absolute left-[1.35rem] top-1 bottom-1 w-[2px] -translate-x-1/2 origin-top rounded-full bg-gradient-to-b from-pink-500 via-purple-500 to-sky-400 shadow-[0_0_12px_rgba(244,114,182,0.7)]"
+          />
 
           <div className="space-y-8">
             {milestones.map((m, i) => (
               <div key={m.id} className="relative grid grid-cols-[2.75rem_1fr] gap-2">
                 {/* Node dot */}
-                <span className="justify-self-center mt-5 w-4 h-4 rounded-full border-2 border-pink-300 bg-gradient-to-b from-pink-400 to-purple-500 shadow-[0_0_12px_rgba(244,114,182,0.7)]" />
-                <MobileMilestoneCard milestone={m} index={i} count={n} />
+                <span
+                  data-milestone-dot
+                  className={`justify-self-center mt-5 w-4 h-4 rounded-full border-2 transition-all duration-500 ${
+                    i < mobileActiveIdx
+                      ? 'bg-purple-500 border-purple-300 shadow-[0_0_10px_rgba(168,85,247,0.7)]'
+                      : i === mobileActiveIdx
+                        ? 'bg-pink-500 border-pink-200 scale-125 shadow-[0_0_16px_rgba(244,114,182,0.9)]'
+                        : 'bg-[#0c0a0f] border-purple-500/40'
+                  }`}
+                />
+                <motion.div
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, ease: 'easeOut' }}
+                >
+                  <MobileMilestoneCard milestone={m} index={i} count={n} />
+                </motion.div>
               </div>
             ))}
           </div>

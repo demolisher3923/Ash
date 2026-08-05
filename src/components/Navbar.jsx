@@ -47,9 +47,7 @@ export function Navbar() {
   const handleNavClick = (id) => {
     playClick();
     const el = document.getElementById(id);
-    if (el && window.lenis) {
-      window.lenis.scrollTo(el);
-    } else if (el) {
+    if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };

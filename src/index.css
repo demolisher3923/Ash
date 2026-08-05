@@ -17,7 +17,7 @@
 /* Base resets & setups */
 html {
   scroll-behavior: initial;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: #0c0a0f;
 }
 
@@ -28,14 +28,9 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Lenis Smooth Scroll config */
-html.lenis, html.lenis body {
-  height: auto;
 }
 
 /* Use small viewport height on mobile so fixed/min-height sections
@@ -47,22 +42,6 @@ html.lenis, html.lenis body {
   .h-screen {
     height: 100svh;
   }
-}
-
-.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis-scrolling iframe {
-  pointer-events: none;
 }
 
 /* Scrollbar styling */
