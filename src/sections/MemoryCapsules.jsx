@@ -1,8 +1,7 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FileHeart, HelpCircle, Sparkles, Smile, Music, Play, Pause, Compass } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { Mail } from 'lucide-react';
 import { MEMORY_CAPSULES } from '../data/memories';
-import { triggerAchievement } from '../components/AchievementSystem';
 import { playClick } from '../utils/sound';
 import Aurora from '../components/reactbits/Aurora';
 import Waves from '../components/reactbits/Waves';
@@ -10,186 +9,194 @@ import FadeContent from '../components/reactbits/FadeContent';
 import ShinyText from '../components/reactbits/ShinyText';
 import BlurText from '../components/reactbits/BlurText';
 
-const supportsDrag =
-  typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
+const ANIMATION_CLASS = {
+  'gentle-rain': 'capsule-rain',
+  breathe: 'capsule-breathe',
+  drift: 'capsule-drift',
+  rise: 'capsule-rise',
+  bounce: 'capsule-bounce',
+  twinkle: 'capsule-twinkle'
+};
 
-export function MemoryCapsules() {
-  const [activeCapsuleId, setActiveCapsuleId] = useState(null);
-  const [isPlayingNote, setIsPlayingNote] = useState(false);
-  const [shakeCount, setShakeCount] = useState({});
+const STAR_POSITIONS = [
+  { top: '12%', left: '10%', size: 10 },
+  { top: '30%', right: '12%', size: 8 },
+  { bottom: '24%', left: '13%', size: 9 },
+  { top: '58%', right: '9%', size: 7 },
+  { bottom: '9%', right: '20%', size: 11 }
+];
 
-  const openCapsule = (id) => {
-    playClick();
-    setActiveCapsuleId(id);
-    setIsPlayingNote(false);
-  };
+function Typewriter({ text }) {
+  const [chars, setChars] = useState(0);
+  const isDone = chars >= text.length;
 
-  const closeCapsule = () => {
-    playClick();
-    setActiveCapsuleId(null);
-    setIsPlayingNote(false);
-  };
-
-  // Easter Egg: Check drag shake speed
-  const handleDrag = (id, event, info) => {
-    const velocity = Math.abs(info.velocity.x) + Math.abs(info.velocity.y);
-    if (velocity > 800) {
-      setShakeCount(prev => {
-        const count = (prev[id] || 0) + 1;
-        if (count >= 3) {
-          triggerAchievement('capsule-shake');
-        }
-        return { ...prev, [id]: count };
-      });
-    }
-  };
-
-  const currentCapsule = MEMORY_CAPSULES.find(c => c.id === activeCapsuleId);
+  useEffect(() => {
+    let i = 0;
+    const timer = setInterval(() => {
+      i += 1;
+      setChars(i);
+      if (i >= text.length) clearInterval(timer);
+    }, 16);
+    return () => clearInterval(timer);
+  }, [text]);
 
   return (
-    <section className="relative min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(244,114,182,0.14),transparent_30%),linear-gradient(135deg,#0f0a16_0%,#120d1a_55%,#09070d_100%)] py-20 px-4 flex flex-col items-center justify-center select-none overflow-hidden">
-      <Aurora className="opacity-60" colorStops={['#f472b6', '#a855f7', '#38bdf8']} speed={0.9} intensity={0.35} />
-      <Waves lineColor="#f472b6" waveSpeedX={0.008} waveSpeedY={0.004} waveAmpX={20} waveAmpY={10} xGap={10} yGap={30} className="opacity-50" />
+    <p className="text-[13px] md:text-sm leading-relaxed text-[#4a4136]">
+      {text.slice(0, chars)}
+      {!isDone && (
+        <span className="inline-block w-[2px] h-3.5 bg-pink-400/70 align-middle ml-0.5 animate-pulse" />
+      )}
+    </p>
+  );
+}
+
+function CapsuleLetter({ cap, isOpen, onOpen, onClose }) {
+  return (
+    <div className="[perspective:1600px] h-[26rem] md:h-[28rem]">
+      <motion.div
+        initial={false}
+        animate={{ rotateY: isOpen ? 180 : 0 }}
+        transition={{ type: 'spring', stiffness: 110, damping: 20 }}
+        onClick={() => {
+          playClick();
+          if (isOpen) onClose();
+          else onOpen();
+        }}
+        role="button"
+        aria-expanded={isOpen}
+        aria-label={isOpen ? `Close letter: ${cap.label}` : `Open letter: ${cap.label}`}
+        className="relative w-full h-full cursor-pointer [transform-style:preserve-3d]"
+      >
+        {/* ─── Front: sealed letter ─── */}
+        <div className="absolute inset-0 [backface-visibility:hidden] letter-paper rounded-[28px] overflow-hidden flex flex-col items-center justify-center p-6 text-center select-none">
+          {/* washi tape */}
+          <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-28 h-6 bg-pink-200/60 rotate-[-3deg] rounded-[3px] shadow-sm border border-white/40" />
+          {/* corner fold */}
+          <div className="absolute top-0 right-0 w-12 h-12 [clip-path:polygon(100%_0,100%_100%,0_0)] bg-[#ece3d0] border-b border-l border-[#e2d6bf]/70" />
+
+          <span className="font-handwritten text-lg text-pink-500/80 mb-4">for Aesha</span>
+
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-pink-500/10 via-white/40 to-purple-500/10 border border-[#eadfca] shadow-inner flex items-center justify-center text-4xl mb-5">
+            <span className={ANIMATION_CLASS[cap.animation] || ''}>{cap.icon}</span>
+          </div>
+
+          <h3 className="font-heading font-bold text-lg md:text-xl text-[#3d352b] leading-snug px-2">
+            {cap.label}
+          </h3>
+          <p className="text-xs text-[#7a6c58] mt-2 max-w-[15rem] leading-relaxed">
+            {cap.subtitle}
+          </p>
+
+          <span className="mt-6 inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#a08b6f]">
+            <Mail className="w-3 h-3" />
+            Open Letter
+          </span>
+        </div>
+
+        {/* ─── Back: the letter ─── */}
+        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] letter-paper rounded-[28px] overflow-hidden flex flex-col">
+          <div className="relative flex-1 min-h-0 p-6 md:p-7 flex flex-col">
+            {/* softly twinkling background stars */}
+            {cap.animation === 'twinkle' && (
+              <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+                {STAR_POSITIONS.map((s, i) => (
+                  <span
+                    key={i}
+                    className="capsule-star absolute text-[#d9b45b]"
+                    style={{
+                      top: s.top,
+                      left: s.left,
+                      right: s.right,
+                      fontSize: `${s.size}px`,
+                      animationDelay: `${i * 0.7}s`
+                    }}
+                  >
+                    ✦
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* floating doodle sticker */}
+            <div className="absolute top-4 right-4 w-10 h-10 rounded-2xl bg-white/80 border border-[#eadfca] shadow-md flex items-center justify-center text-xl rotate-6 animate-[float_6s_ease-in-out_infinite]">
+              {cap.doodle}
+            </div>
+
+            <div className="flex items-center gap-2 pr-14">
+              <h4 className="font-handwritten text-2xl md:text-3xl text-pink-600 font-bold">
+                A letter for you
+              </h4>
+            </div>
+
+            <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#a08b6f] mt-1">
+              {cap.label}
+            </span>
+
+            <div className="flex-1 min-h-0 overflow-y-auto letter-scroll mt-4 pr-1">
+              {isOpen && <Typewriter text={cap.message} />}
+            </div>
+
+            <div className="flex items-end justify-between gap-3 mt-5 pt-4 border-t border-[#ecdfc6]">
+              <span className="font-handwritten text-2xl text-[#8a5a6e] leading-none">
+                {cap.signOff}
+              </span>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  playClick();
+                  onClose();
+                }}
+                className="shrink-0 px-4 py-2 rounded-full text-[10px] font-mono uppercase tracking-widest text-[#7a6c58] border border-[#e0d3ba] hover:bg-[#f3ecdd] hover:text-[#5a4d3c] transition-colors cursor-pointer"
+              >
+                Seal letter
+              </button>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+export function MemoryCapsules() {
+  const [openId, setOpenId] = useState(null);
+
+  return (
+    <section className="relative min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(244,114,182,0.12),transparent_30%),linear-gradient(135deg,#0f0a16_0%,#120d1a_55%,#09070d_100%)] py-20 px-4 flex flex-col items-center justify-center select-none overflow-hidden">
+      <Aurora className="opacity-50" colorStops={['#f472b6', '#a855f7', '#38bdf8']} speed={0.9} intensity={0.3} />
+      <Waves lineColor="#f472b6" waveSpeedX={0.008} waveSpeedY={0.004} waveAmpX={20} waveAmpY={10} xGap={10} yGap={30} className="opacity-40" />
       <div className="absolute top-[28%] left-[8%] w-80 h-80 rounded-full bg-purple-500/10 blur-3xl" />
       <div className="absolute bottom-[15%] right-[8%] w-80 h-80 rounded-full bg-pink-500/10 blur-3xl" />
 
       {/* Title */}
-      <div className="text-center mb-12 z-10">
+      <div className="text-center mb-14 z-10">
         <span className="text-[10px] md:text-xs font-bold font-mono text-pink-400 tracking-widest uppercase">
-          Aesha v22.0 • Emotional Care Package
+          Aesha v22.0 • Letters for Every Mood
         </span>
         <BlurText
-          text="Memory Capsules"
+          text="Letters for Every Mood"
           className="mt-1 text-3xl font-extrabold tracking-tight text-white md:text-5xl font-heading justify-center"
           delay={0.08}
           duration={0.8}
         />
-        <p className="text-xs text-gray-300 mt-2 max-w-md mx-auto">
-          <ShinyText text="Interactive envelopes for every mood. Drag or shake the cards to check underneath, or click to open the messages." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
+        <p className="text-xs text-gray-300 mt-3 max-w-md mx-auto">
+          <ShinyText text="A small drawer of letters, written ahead of time for the days you might need them. Open one whenever — they'll wait for you." shineColor="#f472b6" color="#d1d5db" speed={3.5} />
         </p>
       </div>
 
-
-      {/* Capsules Flex Layout */}
-      <div className="w-full max-w-4xl grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6 z-10 px-4">
+      {/* Letters */}
+      <div className="w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 z-10">
         {MEMORY_CAPSULES.map((cap, idx) => (
           <FadeContent key={cap.id} y={20} delay={idx * 0.08} duration={0.5}>
-          <motion.div
-            key={cap.id}
-            drag={supportsDrag}
-            dragConstraints={supportsDrag ? { left: 0, right: 0, top: 0, bottom: 0 } : undefined}
-            onDrag={(e, info) => handleDrag(cap.id, e, info)}
-            onClick={() => openCapsule(cap.id)}
-            className="group relative h-48 md:h-56 glass rounded-2xl p-4 flex flex-col justify-between items-center text-center border-white/5 hover:border-pink-500/30 hover:shadow-pink-500/5 hover:shadow-2xl transition-all cursor-grab active:cursor-grabbing"
-          >
-            {/* Secret hidden sparkle behind card (revealed on shake) */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-active:opacity-10 pointer-events-none transition-opacity">
-              <span className="text-5xl">✨💗✨</span>
-            </div>
-
-            <div className="w-12 h-12 rounded-full bg-pink-500/10 flex items-center justify-center text-xl border border-pink-500/20 group-hover:scale-110 transition-transform">
-              {idx === 0 && '🥺'}
-              {idx === 1 && '🍵'}
-              {idx === 2 && '🛰️'}
-              {idx === 3 && '🚀'}
-              {idx === 4 && '🐶'}
-            </div>
-
-            <p className="text-xs md:text-sm font-bold font-heading text-white px-1 mt-3 leading-snug">
-              {cap.label}
-            </p>
-
-            <span className="text-[9px] font-mono text-gray-500 uppercase tracking-widest mt-2 block border-t border-white/5 pt-2 w-full">
-              Safe Open
-            </span>
-          </motion.div>
+            <CapsuleLetter
+              cap={cap}
+              isOpen={openId === cap.id}
+              onOpen={() => setOpenId(cap.id)}
+              onClose={() => setOpenId(null)}
+            />
           </FadeContent>
         ))}
       </div>
-
-      {/* Modal Dialog */}
-      <AnimatePresence>
-        {activeCapsuleId && currentCapsule && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[400] bg-black/85 backdrop-blur-md flex items-start md:items-center justify-center p-4 overflow-y-auto py-10"
-            onClick={closeCapsule}
-          >
-            {/* Modal Body */}
-            <motion.div
-              initial={{ scale: 0.9, y: 30 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 30 }}
-              className="w-full max-w-2xl glass-premium border-white/10 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row gap-6 relative shadow-2xl overflow-hidden my-auto"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Polaroid Frame */}
-              <div className="w-full md:w-1/2 flex flex-col bg-white p-3 shadow-xl rounded-2xl rotate-[-2deg] self-center">
-                <div className="w-full h-44 md:h-52 bg-gray-100 rounded-lg overflow-hidden border border-gray-200">
-                  <img
-                    src={currentCapsule.media}
-                    alt={currentCapsule.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="py-3 text-center text-gray-800 font-handwritten text-lg font-bold">
-                  {currentCapsule.title}
-                </div>
-              </div>
-
-              {/* Message Details */}
-              <div className="flex-1 flex flex-col justify-between text-left">
-                <div>
-                  <h4 className="text-lg md:text-xl font-bold font-heading text-white">
-                    {currentCapsule.title}
-                  </h4>
-                  <p className="text-xs text-gray-400 mt-1 font-mono uppercase tracking-widest">
-                    Aesha • Mood Filter Active
-                  </p>
-
-                  <p className="text-xs md:text-sm text-gray-300 leading-relaxed mt-4 bg-white/5 p-4 rounded-2xl border border-white/5 shadow-inner max-h-[160px] overflow-y-auto pr-1">
-                    {currentCapsule.message}
-                  </p>
-                </div>
-
-                {/* Simulated Voice Note Audio Player */}
-                <div className="mt-6 p-3 bg-purple-900/10 border border-purple-500/20 rounded-2xl flex items-center justify-between gap-3">
-                  <button
-                    onClick={() => {
-                      playClick();
-                      setIsPlayingNote(!isPlayingNote);
-                    }}
-                    className="w-9 h-9 rounded-full bg-pink-500 text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
-                  >
-                    {isPlayingNote ? <Pause className="w-4 h-4 fill-white" /> : <Play className="w-4 h-4 fill-white ml-0.5" />}
-                  </button>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[10px] uppercase font-bold text-purple-400 font-heading">Digital Voice Log</p>
-                    <p className="text-xs text-white truncate font-medium mt-0.5">VoiceNote_Friend.wav</p>
-                  </div>
-                  {isPlayingNote && (
-                    <div className="flex gap-1 shrink-0 h-4">
-                      <span className="w-[2px] bg-pink-400 rounded-full animate-[pulse_0.6s_infinite]" />
-                      <span className="w-[2px] bg-pink-400 rounded-full animate-[pulse_0.4s_infinite_0.2s]" />
-                      <span className="w-[2px] bg-pink-400 rounded-full animate-[pulse_0.8s_infinite_0.4s]" />
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Close Button overlay */}
-              <button
-                onClick={closeCapsule}
-                className="fixed top-4 right-4 md:absolute md:top-4 md:right-4 z-50 text-gray-400 hover:text-white text-lg w-8 h-8 rounded-full bg-[#0c0a0f]/80 md:bg-white/5 flex items-center justify-center hover:bg-white/10 border border-white/10 md:border-none shadow-lg md:shadow-none"
-              >
-                ✕
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

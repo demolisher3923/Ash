@@ -1,3 +1,10 @@
+import img1 from '../assets/img1.jpeg';
+import img2 from '../assets/img2.jpeg';
+import img3 from '../assets/img3.jpeg';
+import img4 from '../assets/img4.jpg';
+import img5 from '../assets/img5.jpg';
+import img6 from '../assets/img6.jpg';
+
 export const TIMELINE_MILESTONES = [
   {
     id: 1,
@@ -49,42 +56,42 @@ export const TIMELINE_MILESTONES = [
 export const GALLERY_IMAGES = [
   {
     id: 1,
-    url: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=600&auto=format&fit=crop",
+    url: img1,
     title: "Late Night Code & Café",
     caption: "Debugging React keys while drinking quad-shot cappuccinos. You fell asleep at your keyboard after claiming 'I'm not tired'.",
     category: "Silly Moments"
   },
   {
     id: 2,
-    url: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?q=80&w=600&auto=format&fit=crop",
+    url: img2,
     title: "Golden Hour Glow",
     caption: "The evening we sat on the rooftop and resolved all our career existential dread in 45 minutes.",
     category: "Heartfelt"
   },
   {
     id: 3,
-    url: "https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=600&auto=format&fit=crop",
+    url: img3,
     title: "Karaoke Breakdown",
     caption: "Your legendary off-key rendition of classic hits. Neighbors called the cops; we called it art.",
     category: "Wild Trips"
   },
   {
     id: 4,
-    url: "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=600&auto=format&fit=crop",
+    url: img4,
     title: "Sunset Chasers",
     caption: "Missing the last train because we wanted to capture the exact second the sun dipped under the mountain.",
     category: "Adventures"
   },
   {
     id: 5,
-    url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop",
+    url: img5,
     title: "Quiet Beach Talks",
     caption: "Writing messages in the sand and watching the waves wipe them away. The ocean had nothing on our deep conversations.",
     category: "Heartfelt"
   },
   {
     id: 6,
-    url: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600&auto=format&fit=crop",
+    url: img6,
     title: "Best Friend Engineer Team",
     caption: "Collaboratively building memes instead of studying for our finals. Worth every single point we lost.",
     category: "Silly Moments"
@@ -94,43 +101,75 @@ export const GALLERY_IMAGES = [
 export const MEMORY_CAPSULES = [
   {
     id: "sad",
-    label: "Open When You're Sad",
-    title: "A Hug in Digital Code 💌",
-    message: "Hey Aesha, if you're reading this, take a deep breath. Remember that you are one of the smartest, kindest, and most resilient humans on this planet. Things might feel heavy right now, but you have debugged far worse errors than this. I am only a phone call away. You have got this.",
-    animation: "hug-rain",
-    media: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop"
+    label: "When You're Feeling Sad",
+    subtitle: "For the days that weigh a little more than usual.",
+    message:
+      "Sad days are allowed. You don't have to hold yourself together all the time, and you don't owe anyone a brave face today. Slow down if you need to — resting isn't a step backward, it's how you catch your breath. Come back to the small things that feel like you: a warm cup of tea, a song you love, an hour with a good show. And if none of that helps, just text me. No explanation needed, no fixing required. I'll be there, and we'll sit with it together until the day feels lighter. This feeling won't last. It never does. And I'm glad I get to be someone who reminds you of that.",
+    signOff: "Always here, Ajay",
+    icon: "🌧️",
+    illustration: "A soft rain cloud with a small folded umbrella.",
+    doodle: "🌂",
+    animation: "gentle-rain"
   },
   {
     id: "stressed",
-    label: "Open When You're Stressed",
-    title: "Initialize Calm Mode 🍵",
-    message: "Aesha has detected a high CPU load! Let's shut down background processes. Take 5 deep breaths. Close your eyes. Remember: grades, code compile errors, and deadlines are temporary, but our laughs are permanent. Go drink some warm tea, take a tiny reset, and let everything fall into place.",
-    animation: "breathe-circle",
-    media: "https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=600&auto=format&fit=crop"
+    label: "When You're Feeling Stressed",
+    subtitle: "When everything feels like too much at once.",
+    message:
+      "Breathe in, and out — slowly, on purpose. Whatever you're carrying right now is real, but you don't have to carry all of it at once. Set the big list aside for a minute and pick just one small thing. One tiny task, one step, one deep breath. That's enough for now. The deadlines and worries will still be there tomorrow, and you'll still be able to handle them — you always do. You're not behind, you're not broken, you're just human. Make some tea, step away from the screen, and let your shoulders drop. I'm here to help you sort through the rest, whenever you're ready.",
+    signOff: "In your corner, Ajay",
+    icon: "🍵",
+    illustration: "A steaming cup of tea inside a slow breathing ring.",
+    doodle: "🍃",
+    animation: "breathe"
   },
   {
     id: "miss",
-    label: "Open When You Miss Me",
-    title: "Distance is just a Variable 🛰️",
-    message: "Missing me? Aww, I knew you couldn't survive without my terrible jokes! Even if we are miles apart, remember that we look at the same sky (and send the exact same dumb memes). Click the button below to trigger our secret chime. I'm always here cheering you on!",
-    animation: "heart-burst",
-    media: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?q=80&w=600&auto=format&fit=crop"
+    label: "When You Miss Our Conversations",
+    subtitle: "For the quiet evenings when you miss our talks.",
+    message:
+      "Distance is just a number — the friendship doesn't shrink. We've built too many jokes, too many all-night talks, and too many comfortable silences for a few kilometers to change any of it. So if you're here because you miss our conversations, know they're never more than a message away. Send me the thing you saw today, the half-formed thought you can't explain, or a voice note that just says hello. I'll reply — I always reply. Same planet, same jokes, same friendship, only a slightly longer ping. Nothing about us changed because of a little distance.",
+    signOff: "Always a message away, Ajay",
+    icon: "✈️",
+    illustration: "Two dots joined by a dotted line, a paper plane mid-flight.",
+    doodle: "💌",
+    animation: "drift"
   },
   {
     id: "motivation",
-    label: "Open When You Need Motivation",
-    title: "Release the Beast! 🚀",
-    message: "What are you waiting for? You are a literal powerhouse! The world isn't ready for your intelligence and determination. Stop doubting yourself, boot up your engine, and go crush it! Success is just `npm run success`. Go show them how it's done!",
-    animation: "sparkle-shower",
-    media: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=600&auto=format&fit=crop"
+    label: "When You Need Motivation",
+    subtitle: "For when you need to remember how capable you are.",
+    message:
+      "You don't need a pep talk — you need a reminder. Every hard thing you've already gotten through is proof you can handle this one too. The late nights, the impossible deadlines, the moments you wanted to give up — you came out the other side every time. That wasn't luck. That was you. So don't shrink before you even begin. Take the step you've been avoiding, ask for the thing you think you don't deserve, and trust that you're more ready than you feel. I'll be cheering in your corner no matter what. Now go do the thing — and text me when it's done.",
+    signOff: "Your biggest fan, Ajay",
+    icon: "🌟",
+    illustration: "A tiny figure climbing a soft mountain beneath a rising star.",
+    doodle: "⭐",
+    animation: "rise"
   },
   {
     id: "smile",
-    label: "Open When You Need To Smile",
-    title: "Dose of Laughs Incoming 🐶",
-    message: "Quick joke: Why do programmers wear glasses? Because they can't C#! Also, remember the time you tried to explain a meme to your parents and they just stared at you blankly for two minutes? Smile, you beautiful goofball! Life is too short to be anything but happy.",
-    animation: "emoji-pop",
-    media: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600&auto=format&fit=crop"
+    label: "When You Need a Smile",
+    subtitle: "For when you need a small dose of silly.",
+    message:
+      "Okay, deep breath. A man walks into a library and asks for books about paranoia. The librarian whispers, 'They're right behind you.' That's it. That's the whole joke. I've been saving it for you. Honestly, you're one of the easiest people in the world to make smile, and it's my favorite thing about you — you laugh at my terrible jokes like they're the funniest you've ever heard, even when they're not. And if today feels grey, remember this: somewhere, I'm probably sending you a meme right now, and it's probably not even that good. But it's for you. Smile first, judge later.",
+    signOff: "Dedicated meme sender, Ajay",
+    icon: "🌞",
+    illustration: "A laughing sun with soft, uneven rays.",
+    doodle: "😄",
+    animation: "bounce"
+  },
+  {
+    id: "believe",
+    label: "When You Need to Believe in Yourself",
+    subtitle: "A little reminder of the person everyone else already sees.",
+    message:
+      "There may be days when you question yourself or wonder if you're good enough. On those days, I hope you remember how capable, kind, and hardworking you truly are. You've achieved everything you've achieved because of your dedication, not by chance. Trust yourself, keep learning, and keep moving forward. Even if progress feels slow, every small step is taking you somewhere meaningful. Believe in yourself a little more because you deserve to.",
+    signOff: "Always believing in you, Ajay",
+    icon: "🧭",
+    illustration: "A glowing star above a small compass, and a mountain path leading toward a sunrise.",
+    doodle: "✨",
+    animation: "twinkle"
   }
 ];
 

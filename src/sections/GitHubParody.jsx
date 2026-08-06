@@ -7,6 +7,7 @@ import Waves from '../components/reactbits/Waves';
 import DecryptedText from '../components/reactbits/DecryptedText';
 import ShinyText from '../components/reactbits/ShinyText';
 import FadeContent from '../components/reactbits/FadeContent';
+import gitprofile from '../assets/gitprofile.png';
 
 
 const REPOSITORIES = [
@@ -83,13 +84,12 @@ export function GitHubParody() {
           
           {/* Avatar frame */}
           <motion.div
-            className="relative mb-6 flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border border-pink-300/30 bg-[radial-gradient(circle_at_28%_24%,#fff7ed_0,#f9a8d4_26%,#a855f7_58%,#0f172a_100%)] shadow-2xl shadow-pink-500/15"
+            className="relative mb-6 flex h-48 w-48 items-center justify-center overflow-hidden rounded-full border border-pink-300/30 shadow-2xl shadow-pink-500/15"
             whileHover={{ scale: 1.04, rotate: 2 }}
             transition={{ type: 'spring', stiffness: 260, damping: 18 }}
             aria-label="Gradient profile image for Aesha"
           >
-            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.6),transparent_44%,rgba(255,255,255,0.18))]" />
-            <span className="relative font-heading text-6xl font-extrabold text-white drop-shadow-lg">A</span>
+            <img src={gitprofile} alt="Aesha" className="relative h-full w-full object-cover" />
           </motion.div>
 
           <h3 className="text-2xl font-bold text-white leading-tight font-heading">

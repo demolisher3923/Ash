@@ -294,3 +294,67 @@ body {
   scrollbar-width: none;  /* Firefox */
 }
 
+/* Memory letter paper — warm, soft, textured */
+.letter-paper {
+  background-color: #faf6ee;
+  background-image: radial-gradient(rgba(184, 156, 120, 0.16) 0.6px, transparent 0.6px);
+  background-size: 13px 13px;
+  color: #3d352b;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+}
+
+/* Thin warm scrollbar inside opened letters */
+.letter-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.letter-scroll::-webkit-scrollbar-thumb {
+  background: rgba(184, 156, 120, 0.5);
+  border-radius: 99px;
+}
+.letter-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 156, 120, 0.5) transparent;
+}
+
+/* Subtle ambient animations for capsule illustrations */
+@keyframes capsule-rain {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(4px) rotate(2deg); }
+}
+@keyframes capsule-breathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.7; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes capsule-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(3px, -6px) rotate(6deg); }
+}
+@keyframes capsule-rise {
+  0%, 100% { transform: translateY(2px) scale(0.96); }
+  50% { transform: translateY(-5px) scale(1.04); }
+}
+@keyframes capsule-bounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+.capsule-rain { animation: capsule-rain 5s ease-in-out infinite; }
+.capsule-breathe { animation: capsule-breathe 4.5s ease-in-out infinite; }
+.capsule-drift { animation: capsule-drift 6s ease-in-out infinite; }
+.capsule-rise { animation: capsule-rise 5s ease-in-out infinite; }
+.capsule-bounce { animation: capsule-bounce 4s ease-in-out infinite; }
+
+/* Soft twinkling stars */
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.12; transform: scale(0.8); }
+  50% { opacity: 0.6; transform: scale(1.12); }
+}
+@keyframes capsule-twinkle {
+  0%, 100% { opacity: 0.6; transform: scale(0.92) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.08) rotate(8deg); }
+}
+.capsule-twinkle { animation: capsule-twinkle 4s ease-in-out infinite; }
+.capsule-star {
+  animation: star-twinkle 3.2s ease-in-out infinite;
+  text-shadow: 0 0 8px rgba(217, 180, 91, 0.55);
+}
+

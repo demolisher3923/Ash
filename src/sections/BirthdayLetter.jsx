@@ -7,6 +7,9 @@ import Waves from '../components/reactbits/Waves';
 import BlurText from '../components/reactbits/BlurText';
 import ShinyText from '../components/reactbits/ShinyText';
 import FadeContent from '../components/reactbits/FadeContent';
+import bubuGif from '../assets/Bubu.gif';
+import bubuBdayGif from '../assets/bubu_bday.gif';
+import shinchanGif from '../assets/shinchan.gif';
 
 const LETTER_PARAGRAPHS = [
   "Dear Aesha,",
@@ -21,7 +24,7 @@ const LETTER_PARAGRAPHS = [
   "Ajay 💗"
 ];
 
-const LETTER_GIFS = ['21416138', '14038756', '25064044'];
+const LETTER_GIFS = [bubuGif, bubuBdayGif, shinchanGif];
 
 const LETTER_STICKERS = [
   { gif: 0, top: '7%', left: '2.5%', rotate: -12, revealAfter: 2, aspect: 1.08475 },
@@ -57,18 +60,6 @@ export function BirthdayLetter() {
 
     return () => clearTimeout(timer);
   }, [isOpen, revealedCount]);
-
-  // Load Tenor embed script once so tenor embed divs render as GIFs
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const EXISTING = document.querySelector('script[src="https://tenor.com/embed.js"]');
-    if (EXISTING) return;
-    const s = document.createElement('script');
-    s.src = 'https://tenor.com/embed.js';
-    s.async = true;
-    document.body.appendChild(s);
-    // don't remove script on unmount to avoid breaking other embeds
-  }, []);
 
   return (
     <section className="relative min-h-screen bg-[radial-gradient(circle_at_top,rgba(244,114,182,0.16),transparent_30%),linear-gradient(135deg,#140f1d_0%,#0c0a0f_60%,#09070d_100%)] py-20 px-4 flex flex-col items-center justify-center select-none overflow-hidden">
@@ -146,12 +137,10 @@ export function BirthdayLetter() {
                       bottom: sticker.bottom
                     }}
                   >
-                    <div
-                      className="tenor-gif-embed w-full h-full"
-                      data-postid={LETTER_GIFS[sticker.gif]}
-                      data-share-method="host"
-                      data-aspect-ratio={sticker.aspect}
-                      data-width="100%"
+                    <img
+                      src={LETTER_GIFS[sticker.gif]}
+                      alt="Letter sticker"
+                      className="w-full h-full object-cover"
                     />
                   </motion.div>
                 );
