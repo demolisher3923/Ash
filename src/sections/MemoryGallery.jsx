@@ -68,6 +68,7 @@ export function MemoryGallery() {
                 alt={img.title}
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 loading="lazy"
+                style={idx === GALLERY_IMAGES.length - 1 ? { objectPosition: 'center 25%' } : undefined}
               />
               {/* Radial black overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
@@ -81,13 +82,13 @@ export function MemoryGallery() {
             {/* Title & Caption Overlays */}
             <div className="absolute bottom-0 inset-x-0 p-5 flex flex-col justify-end transform transition-transform duration-300">
               <span className="text-[9px] font-bold font-mono px-2 py-0.5 bg-pink-500/20 text-pink-300 rounded-full border border-pink-500/20 self-start mb-2 uppercase">
-                {img.category}
+                {img.tag}
               </span>
               <h4 className="text-sm md:text-base font-bold font-heading text-white">
                 {img.title}
               </h4>
               <p className="text-[11px] text-gray-300 mt-1 line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                {img.caption}
+                {img.quote}
               </p>
             </div>
           </div>
@@ -147,7 +148,7 @@ export function MemoryGallery() {
                 <div>
                   {/* Category tag */}
                   <span className="text-[10px] font-bold font-mono px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded-full border border-purple-500/20 uppercase inline-block">
-                    {GALLERY_IMAGES[activePhotoIdx].category}
+                    {GALLERY_IMAGES[activePhotoIdx].tag}
                   </span>
                   
                   {/* Title */}
@@ -158,12 +159,17 @@ export function MemoryGallery() {
                   {/* Date details */}
                   <div className="flex items-center gap-1 text-[10px] text-gray-500 mt-1 font-mono">
                     <Calendar className="w-3.5 h-3.5" />
-                    <span>RECORDED MEMORY</span>
+                    <span>{GALLERY_IMAGES[activePhotoIdx].date}</span>
                   </div>
 
                   {/* Caption letter */}
                   <p className="text-xs text-gray-300 leading-relaxed mt-4 bg-white/5 border border-white/5 rounded-2xl p-3 shadow-inner max-h-[180px] overflow-y-auto pr-1">
-                    {GALLERY_IMAGES[activePhotoIdx].caption}
+                    {GALLERY_IMAGES[activePhotoIdx].description}
+                  </p>
+
+                  {/* Scrapbook quote */}
+                  <p className="font-handwritten text-xl text-pink-300 mt-4 leading-snug">
+                    &ldquo;{GALLERY_IMAGES[activePhotoIdx].quote}&rdquo;
                   </p>
                 </div>
 

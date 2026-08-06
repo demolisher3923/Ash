@@ -4,7 +4,9 @@ import Counter from '../components/reactbits/Counter';
 
 export function LoadingScreen({ onEnter }) {
   const [value, setValue] = useState(0);
+  const [hasSettled, setHasSettled] = useState(false);
   const [isZooming, setIsZooming] = useState(false);
+  const [isDone, setIsDone] = useState(false);
   const [scaleTarget, setScaleTarget] = useState(20);
   const counterRef = useRef(null);
 
@@ -24,7 +26,7 @@ export function LoadingScreen({ onEnter }) {
           document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
         });
       }
-    } catch (e) {
+    } catch {
       // ignore in environments without storage or cookie access
     }
   }, []);
@@ -69,9 +71,10 @@ export function LoadingScreen({ onEnter }) {
       if (progress < 1) {
         raf = requestAnimationFrame(tick);
       } else {
-        // final settle
+        // final settle — freeze the display at 22 (no more rolling digits)
         setValue(22);
-        // start zoom and overlay; mount main app immediately to preload/render under overlay
+        setHasSettled(true);
+        // Little pause on 22 so she can see the birthday, then zoom into the page
         setTimeout(() => {
           // compute a scale target that will fully cover the viewport on mobile/desktop
           try {
@@ -83,7 +86,7 @@ export function LoadingScreen({ onEnter }) {
               const computed = Math.max(scaleX, scaleY) * 1.15;
               setScaleTarget(Math.max(12, Math.min(40, computed)));
             }
-          } catch (e) {
+          } catch {
             // fallback to default
             setScaleTarget(20);
           }
@@ -91,7 +94,9 @@ export function LoadingScreen({ onEnter }) {
           setIsZooming(true);
           // reduce delay: call onEnter immediately so Hero mounts while overlay animates
           onEnter();
-        }, 120);
+          // fade the black overlay out only after the zoom + flash complete
+          setTimeout(() => setIsDone(true), 1500);
+        }, 900);
       }
     }
 
@@ -103,34 +108,48 @@ export function LoadingScreen({ onEnter }) {
     <motion.div
       className="fixed inset-0 z-[500] bg-[#0c0a0f] flex items-center justify-center overflow-hidden"
       initial={{ opacity: 1 }}
-      animate={{ opacity: isZooming ? 0 : 1 }}
-      transition={{ duration: 1.0 }}
+      animate={{ opacity: isDone ? 0 : 1 }}
+      transition={{ duration: 0.9, ease: 'easeInOut' }}
       style={{ pointerEvents: isZooming ? 'none' : 'auto' }}
     >
       <motion.div
         ref={counterRef}
         animate={isZooming ? { scale: scaleTarget, opacity: 0 } : { scale: 1, opacity: 1 }}
-        transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], opacity: { duration: 0.06 } }}
+        transition={{
+          duration: 1.2,
+          ease: [0.16, 1, 0.3, 1],
+          opacity: { duration: 0.35, delay: 0.7 }
+        }}
         style={{ willChange: 'transform, opacity', transformOrigin: 'center center' }}
       >
-        <Counter
-          value={value}
-          places={[10, 1]}
-          fontSize={160}
-          gap={8}
-          textColor="white"
-          fontWeight={900}
-          containerStyle={{ display: 'block' }}
-          counterStyle={{ textAlign: 'center' }}
-        />
+        {hasSettled ? (
+          <span
+            className="flex items-center justify-center text-white font-black leading-none"
+            style={{ fontSize: 160, fontWeight: 900, gap: 8, fontVariantNumeric: 'tabular-nums' }}
+          >
+            <span>2</span>
+            <span>2</span>
+          </span>
+        ) : (
+          <Counter
+            value={value}
+            places={[10, 1]}
+            fontSize={160}
+            gap={8}
+            textColor="white"
+            fontWeight={900}
+            containerStyle={{ display: 'block' }}
+            counterStyle={{ textAlign: 'center' }}
+          />
+        )}
       </motion.div>
 
       {isZooming && (
         <motion.div
           className="absolute inset-0 z-[510] pointer-events-none bg-white"
           initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 1, 1, 0] }}
-          transition={{ duration: 1.0, times: [0, 0.15, 0.5, 1], ease: 'easeInOut' }}
+          animate={{ opacity: [0, 1, 1] }}
+          transition={{ duration: 0.6, times: [0, 0.35, 1], delay: 0.7, ease: 'easeInOut' }}
         />
       )}
     </motion.div>

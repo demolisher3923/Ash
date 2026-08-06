@@ -57,44 +57,56 @@ export const GALLERY_IMAGES = [
   {
     id: 1,
     url: img1,
-    title: "Late Night Code & Café",
-    caption: "Debugging React keys while drinking quad-shot cappuccinos. You fell asleep at your keyboard after claiming 'I'm not tired'.",
-    category: "Silly Moments"
+    tag: "WE BUILT THIS",
+    title: "After All the Planning",
+    date: "College Days",
+    description: "We spent weeks running around — checklists, rehearsals, last-minute fixes, and a hundred tiny decisions. This picture is what all of it came down to: the two of us, finally still, right after it worked. I still remember how light that moment felt. We planned it together, worried together, and finished together. It was a good day, and most of the credit goes to us.",
+    quote: "We did that."
   },
   {
     id: 2,
     url: img2,
-    title: "Golden Hour Glow",
-    caption: "The evening we sat on the rooftop and resolved all our career existential dread in 45 minutes.",
-    category: "Heartfelt"
+    tag: "FIRST OUTING",
+    title: "An Evening We Made Ours",
+    date: "8 March 2025",
+    description: "The first time we went anywhere that didn't have a college name on it. Submissions were finally done, so we just walked around Kankaria with no plan — UNO, gossip, teasing each other like it was a full-time job. I don't think anything remarkable happened. That's what made it stay with me. An ordinary evening, made good simply by who it was with.",
+    quote: "No plans. Just us."
   },
   {
     id: 3,
     url: img3,
-    title: "Karaoke Breakdown",
-    caption: "Your legendary off-key rendition of classic hits. Neighbors called the cops; we called it art.",
-    category: "Wild Trips"
+    tag: "THE LAST ONE",
+    title: "Pizza We Didn't Want to End",
+    date: "College Days",
+    description: "It wasn't about the pizza. It was about sitting in that place a little longer, pretending we didn't have to say goodbye soon. We talked about everything and nothing, the way you do when you're not ready for a chapter to close. I still remember how warm the evening was. That meal wasn't a goodbye. It was a quiet promise that this wasn't the last table we'd share.",
+    quote: "Not a goodbye. Just see you later."
   },
   {
     id: 4,
     url: img4,
-    title: "Sunset Chasers",
-    caption: "Missing the last train because we wanted to capture the exact second the sun dipped under the mountain.",
-    category: "Adventures"
+    tag: "GARBA NIGHTS",
+    title: "A Day We Danced Away",
+    date: "22 September 2025",
+    description: "This was one of those days where the group photos kept getting better because nobody wanted to stop laughing. We danced until our feet complained, clicked more pictures than we'll ever sort through, and celebrated for the sheer joy of it. Some days you archive and forget. This one we kept. Everyone in this frame was genuinely, fully happy — and that's rare enough to treasure.",
+    quote: "The happiest kind of noise."
   },
   {
     id: 5,
     url: img5,
-    title: "Quiet Beach Talks",
-    caption: "Writing messages in the sand and watching the waves wipe them away. The ocean had nothing on our deep conversations.",
-    category: "Heartfelt"
+    tag: "FAVORITE SELFIE",
+    title: "A Moment Worth Keeping",
+    date: "22 September 2025",
+    description: "Out of all the pictures we clicked that day, this one always feels a little more special. It reminds me how quickly moments pass, but how beautifully photographs preserve them. This selfie wasn't planned — it just happened, the way the best moments do. Some photos you keep because they're perfect. I keep this one because it's true.",
+    quote: "Some moments you just keep."
   },
   {
     id: 6,
     url: img6,
-    title: "Best Friend Engineer Team",
-    caption: "Collaboratively building memes instead of studying for our finals. Worth every single point we lost.",
-    category: "Silly Moments"
+    tag: "SIMPLY AESHA",
+    title: "Pure Joy, Captured",
+    date: "22 September 2025",
+    description: "Of all the pictures from that night, this one is my favorite. She wasn't posing for anyone — she was simply being herself, and it showed. Confident, elegant, happy in the truest sense. I love that this photo kept that version of her forever. Some moments deserve to be looked at more than once, and this one is at the top of the list.",
+    quote: "Some light you keep coming back to."
   }
 ];
 
