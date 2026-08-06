@@ -96,7 +96,7 @@ export function LoadingScreen({ onEnter }) {
           onEnter();
           // fade the black overlay out only after the zoom + flash complete
           setTimeout(() => setIsDone(true), 1500);
-        }, 900);
+        }, 450);
       }
     }
 

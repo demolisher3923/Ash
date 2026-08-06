@@ -3,6 +3,7 @@ import { useState } from 'react';
 // Floating Widgets
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
+import SoundPermissionPrompt from './components/SoundPermissionPrompt';
 
 // Page Sections
 import LoadingScreen from './sections/LoadingScreen';
@@ -32,6 +33,7 @@ export function App() {
           {/* Global Floating Components */}
           <CustomCursor />
           <Navbar />
+          <SoundPermissionPrompt />
 
           {/* Cinematic Sections */}
           <div id="hero-section">

@@ -10,7 +10,7 @@ import FadeContent from '../components/reactbits/FadeContent';
 
 export function VideoMontage({ isUnlocked = false, autoPlayTrigger = 0 }) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -18,12 +18,20 @@ export function VideoMontage({ isUnlocked = false, autoPlayTrigger = 0 }) {
 
     const tryAutoPlay = async () => {
       try {
-        videoRef.current.muted = true;
+        videoRef.current.muted = false;
         await videoRef.current.play();
         setIsPlaying(true);
-        setIsMuted(true);
+        setIsMuted(false);
       } catch {
-        setIsPlaying(false);
+        // Unmuted autoplay blocked — fall back to muted playback
+        videoRef.current.muted = true;
+        setIsMuted(true);
+        try {
+          await videoRef.current.play();
+          setIsPlaying(true);
+        } catch {
+          setIsPlaying(false);
+        }
       }
     };
 
